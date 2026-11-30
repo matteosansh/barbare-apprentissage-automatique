@@ -328,6 +328,30 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 .art .ink-s{stroke:var(--ink);fill:none}.art .acid-s{stroke:var(--acid);fill:none}.art .paper-s{stroke:var(--paper);fill:none}
 .art .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:cut 1s 1.1s cubic-bezier(.7,0,.3,1) forwards}
 .art .pop{animation:dot .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+.pnl:has(.qwrap){max-width:1100px}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,320px);gap:22px;align-items:start}
+.qwrap.fl{grid-template-columns:minmax(230px,320px) minmax(0,1fr)}.qwrap.fl .qfig{order:-1}
+.qfig{margin:0;background:var(--paper);color:var(--ink);padding:14px 16px;transform:rotate(1deg);box-shadow:8px 8px 0 var(--acid);animation:vin .4s}
+.qwrap.fl .qfig{transform:rotate(-1deg)}
+.qsvg{display:block;width:100%;height:auto}
+.qsvg .grid{stroke:color-mix(in srgb,var(--ink) 14%,var(--paper));stroke-width:1}
+.qsvg .ax{font:700 10px Archivo,sans-serif;fill:color-mix(in srgb,var(--ink) 55%,var(--paper));text-anchor:middle}
+.qsvg .fk{fill:var(--ink)}.qsvg .fa{fill:var(--acid);stroke:var(--ink);stroke-width:2}.qsvg .fa-s{stroke:var(--acid);stroke-width:4;stroke-linecap:round;fill:none}
+.qsvg .ft{font:900 13px Archivo,sans-serif;fill:var(--ink)}
+.leg{margin:8px 0 0;font-size:12.5px;font-weight:800;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.leg .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.leg .crs{font-style:normal;color:var(--acid);font-weight:900;font-size:16px}
+.leg .dia{display:inline-block;width:10px;height:10px;background:var(--acid);transform:rotate(45deg);outline:2px solid var(--ink)}
+.qtab{width:100%;border-collapse:collapse;font-weight:800;font-size:15px}
+.qtab th,.qtab td{border:2px solid var(--ink);padding:7px 9px;text-align:center}
+.qtab th{background:var(--ink);color:var(--paper);font-size:13px}
+.tree{display:grid;justify-items:center;gap:14px}
+.tree .tk{display:flex;gap:14px;position:relative;padding-top:12px;border-top:3px solid var(--ink)}
+.tn{border:3px solid var(--ink);padding:6px 10px;text-align:center;min-width:92px;background:var(--paper)}
+.tn b{display:block;font-size:13px}.tn span{font-weight:800;font-size:14px}
+.tree.two{grid-template-columns:1fr 1fr;align-items:start}.tree.two>div{display:grid;justify-items:center;gap:8px}
+.tl{font-family:Anton;font-weight:400;font-size:18px;text-transform:uppercase;background:var(--acid);color:var(--ink);padding:2px 10px}
+@media(max-width:760px){.qwrap,.qwrap.fl{grid-template-columns:1fr}.qwrap .qfig,.qwrap.fl .qfig{order:0;transform:none}}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
 body.noanim .press{animation:none!important}
@@ -372,7 +396,7 @@ qs:[
 {q:"On standardise toute la colonne (moyenne, écart-type) AVANT de séparer train et test. Quel est le problème ?",o:["Fuite d'information : la moyenne intègre le test","Aucun, c'est la bonne pratique","Sous-apprentissage","Le modèle devient non linéaire"],e:"Les statistiques doivent être calculées sur le train seulement, puis appliquées au test."},
 {q:"À quoi sert l'ensemble de validation ?",o:["Régler les hyperparamètres et choisir le modèle","Estimer les poids du modèle","Donner la note finale du modèle","Augmenter le volume d'entraînement"],e:"Le test reste isolé jusqu'à la fin ; c'est la validation qui sert aux réglages."},
 {q:"Dans la décomposition biais² + variance + σ², que représente σ² ?",o:["Le bruit irréductible, qu'aucun modèle ne peut supprimer","La variance du modèle","L'erreur d'entraînement","Le taux d'apprentissage"],e:"C'est le bruit inhérent à la mesure : il fixe un plancher à l'erreur."},
-{q:"Avec une validation croisée à K = 5 plis, combien de fois entraîne-t-on le modèle ?",n:5,t:0,e:"Chaque pli sert une fois de test, les 4 autres d'entraînement : 5 entraînements, puis on moyenne les 5 scores."},
+{g:"kfold",p:{},q:"Avec une validation croisée à K = 5 plis, combien de fois entraîne-t-on le modèle ?",n:5,t:0,e:"Chaque pli sert une fois de test, les 4 autres d'entraînement : 5 entraînements, puis on moyenne les 5 scores."},
 {q:"Laquelle de ces actions NE corrige PAS un sur-apprentissage ?",qo:"Cite une action qui NE corrige PAS un sur-apprentissage (et qui l'aggrave même).",o:["Augmenter le degré du polynôme","Ajouter une régularisation","Collecter plus de données","Réduire le nombre de variables"],e:"Un polynôme de degré plus élevé rend le modèle encore plus flexible : la variance augmente."},
 {tf:true,q:"Vrai ou faux : l'ACP utilisée avant un modèle supervisé peut accélérer les calculs et réduire le bruit.",e:"Vrai : moins de colonnes, dimensions secondaires bruitées retirées, variables décorrélées."}]},
 
@@ -387,7 +411,7 @@ lesson:[
 qs:[
 {q:"Pourquoi ajoute-t-on une colonne de 1 dans la matrice de design X ?",o:["Pour intégrer l'ordonnée à l'origine β₀","Pour rendre XᵀX inversible","Pour standardiser les données","Pour ajouter du bruit"],e:"Le produit de cette colonne par β₀ ajoute la constante à chaque prédiction."},
 {q:"Quelle est la formule fermée des moindres carrés ordinaires ?",o:["β̂ = (XᵀX)⁻¹Xᵀy","β̂ = (XXᵀ)⁻¹Xy","β̂ = Xᵀ(XᵀX)⁻¹y","β̂ = (Xᵀy)⁻¹XᵀX"],e:"On annule le gradient −2Xᵀ(y − Xβ) = 0, d'où XᵀXβ = Xᵀy, puis on multiplie par (XᵀX)⁻¹."},
-{q:"Avec p = 8 variables plus la colonne d'intercept, quelle est la taille de XᵀX ? (donne le nombre de lignes)",n:9,t:0,e:"XᵀX est carrée de taille (p+1) × (p+1) = 9 × 9, quel que soit le nombre d'observations n."},
+{g:"xtx",p:{},q:"Avec p = 8 variables plus la colonne d'intercept, quelle est la taille de XᵀX ? (donne le nombre de lignes)",n:9,t:0,e:"XᵀX est carrée de taille (p+1) × (p+1) = 9 × 9, quel que soit le nombre d'observations n."},
 {q:"Le taux d'apprentissage η est beaucoup trop grand. Que se passe-t-il ?",o:["L'algorithme diverge, il saute par-dessus la vallée","La convergence est simplement plus lente","On obtient exactement la solution MCO","Le gradient devient nul"],e:"Chaque pas dépasse le minimum, de plus en plus loin. Trop petit, à l'inverse, c'est très lent."},
 {q:"Pourquoi préférer la descente de gradient à la formule MCO quand p est énorme ?",o:["Inverser XᵀX coûte de l'ordre de p³ en calcul et beaucoup de mémoire","La formule MCO est fausse en grande dimension","La descente de gradient est toujours exacte","XᵀX n'existe pas quand p est grand"],e:"La descente de gradient approche la solution pas à pas, sans inversion."},
 {q:"Quel est l'intérêt du mini-batch par rapport au gradient sur tout le jeu de données ?",o:["Moins de calcul par itération, et le bruit peut aider à sortir des minima locaux","Il donne un gradient exact","Il supprime le besoin de taux d'apprentissage","Il rend la fonction de coût convexe"],e:"On estime le gradient sur b exemples (32, 64, 256…) au lieu des n."},
@@ -406,13 +430,13 @@ lesson:[
 ["Le piège de la multicolinéarité","Le terme (j, k) de XᵀX vaut Σᵢ xᵢⱼ xᵢₖ : il mesure le lien entre les colonnes j et k. AveRooms et AveBedrms sont très corrélées : selon la graine, leurs coefficients changent beaucoup (l'un monte, l'autre compense), alors que la RMSE ne bouge presque pas."],
 ["Descente de gradient","∇J(β) = 2Xᵀ(Xβ − y), mise à jour β ← β − η∇J. Sur des données non normalisées, η = 0,01 peut faire diverger : on normalise ou on baisse η. La courbe J en fonction des itérations décroît puis forme un plateau. Avec la MAE, le gradient fait intervenir le signe de l'erreur : il est borné, donc plus robuste aux valeurs aberrantes."]],
 qs:[
-{q:"California Housing compte 20 640 observations. Avec test_size = 0,2, combien d'observations dans le jeu d'entraînement ?",n:16512,t:0,e:"80 % de 20 640 = 16 512."},
+{g:"ntrain",p:{},q:"California Housing compte 20 640 observations. Avec test_size = 0,2, combien d'observations dans le jeu d'entraînement ?",n:16512,t:0,e:"80 % de 20 640 = 16 512."},
 {q:"X_train_raw a la forme (16512, 8). Quelle forme a X_train après l'ajout de la colonne de 1 ?",o:["(16512, 9)","(16513, 8)","(9, 16512)","(16512, 8)"],e:"On ajoute une colonne, pas une ligne."},
 {q:"Quelle ligne NumPy calcule β̂ ?",o:["np.linalg.inv(X.T @ X) @ X.T @ y","np.linalg.inv(X @ X.T) @ X @ y","X.T @ X @ np.linalg.inv(y)","np.linalg.inv(X) @ y"],e:"Traduction directe de β̂ = (XᵀX)⁻¹Xᵀy ; @ est le produit matriciel."},
 {q:"Pourquoi la taille de XᵀX ne dépend-elle pas de n ?",o:["Elle vaut (p+1) × (p+1) : la somme sur les n observations est faite dans le produit","Parce que n est toujours petit","Parce que NumPy la compresse","Elle dépend de n, en fait"],e:"(p+1) × n multiplié par n × (p+1) donne (p+1) × (p+1)."},
 {q:"Que représente le coefficient (j, k) de XᵀX ?",o:["Σᵢ xᵢⱼ xᵢₖ : le produit scalaire des colonnes j et k","La corrélation entre y et la variable j","Le coefficient βⱼ","L'erreur sur l'observation j"],e:"C'est ce qui fait apparaître la redondance entre variables."},
-{q:"Erreurs sur 4 points de test : 1, −1, 2, 0. Calcule la RMSE (2 décimales).",n:1.22,t:0.01,e:"Carrés : 1 + 1 + 4 + 0 = 6 ; moyenne 1,5 ; √1,5 ≈ 1,22."},
-{q:"Mêmes erreurs : 1, −1, 2, 0. Calcule la MAE.",n:1,t:0.001,e:"(1 + 1 + 2 + 0) / 4 = 1."},
+{g:"err",p:{ask:"rmse"},q:"Erreurs sur 4 points de test : 1, −1, 2, 0. Calcule la RMSE (2 décimales).",n:1.22,t:0.01,e:"Carrés : 1 + 1 + 4 + 0 = 6 ; moyenne 1,5 ; √1,5 ≈ 1,22."},
+{g:"err",p:{ask:"mae"},q:"Mêmes erreurs : 1, −1, 2, 0. Calcule la MAE.",n:1,t:0.001,e:"(1 + 1 + 2 + 0) / 4 = 1."},
 {q:"Si une colonne de X est exactement la somme de deux autres, que devient (XᵀX)⁻¹ ?",o:["Elle n'existe pas : XᵀX est singulière","Elle existe et reste stable","Elle vaut l'identité","Elle devient négative"],e:"Dépendance linéaire parfaite : déterminant nul."},
 {q:"D'une graine à l'autre, les coefficients de AveRooms et AveBedrms changent radicalement mais la RMSE reste stable. Pourquoi ?",o:["Les deux variables portent la même information : l'une compense l'autre","Le modèle est en sous-apprentissage","Les données de test sont mal choisies","NumPy fait des erreurs d'arrondi"],e:"Beaucoup de couples (β_rooms, β_bedrms) donnent presque les mêmes prédictions : la solution est instable."},
 {q:"Ton gradient diverge avec η = 0,01 sur les données brutes. Que faire ?",o:["Normaliser les données ou réduire η","Augmenter η","Retirer la colonne de 1","Passer à la MAE sans rien changer d'autre"],e:"Des variables d'échelles très différentes rendent les pas trop grands dans certaines directions."},
@@ -432,13 +456,13 @@ qs:[
 {q:"Quelle est la propriété de symétrie de la sigmoïde ?",o:["σ(−z) = 1 − σ(z)","σ(−z) = σ(z)","σ(−z) = −σ(z)","σ(−z) = 1 / σ(z)"],e:"La courbe est symétrique autour du point (0 ; 0,5)."},
 {q:"Quelle est la dérivée de la sigmoïde ?",o:["σ'(z) = σ(z)(1 − σ(z))","σ'(z) = σ(z)²","σ'(z) = 1 − σ(z)","σ'(z) = e^(−z)"],e:"Elle s'exprime avec σ elle-même : très pratique pour le gradient."},
 {q:"Quelle est la valeur maximale de σ'(z) ?",n:0.25,t:0.001,e:"En z = 0 : 0,5 × 0,5 = 0,25."},
-{q:"Si p = 0,8, combien vaut la cote p / (1 − p) ?",n:4,t:0.001,e:"0,8 / 0,2 = 4 : l'événement est 4 fois plus probable que son contraire."},
+{g:"odds",p:{},q:"Si p = 0,8, combien vaut la cote p / (1 − p) ?",n:4,t:0.001,e:"0,8 / 0,2 = 4 : l'événement est 4 fois plus probable que son contraire."},
 {q:"Quelle transformation rend la relation linéaire en x ?",o:["Le logit : ln(p / (1 − p))","La sigmoïde","La racine carrée de p","Le carré de p"],e:"ln(p / (1 − p)) = βᵀx."},
 {q:"Pour un point avec y = 1, si le modèle prédit ŷ très proche de 0, la perte d'entropie croisée…",o:["Tend vers l'infini","Vaut 0","Vaut 1","Vaut 0,5"],e:"−ln(ŷ) explose quand ŷ → 0 : les erreurs confiantes coûtent très cher."},
 {q:"Pourquoi utilise-t-on l'entropie croisée plutôt que la MSE ?",o:["Elle est strictement convexe : un minimum global unique","Elle est plus rapide à écrire","Elle donne une formule fermée","La MSE n'existe pas en classification"],e:"Avec la MSE, la sigmoïde rend la surface de coût non convexe, pleine de minima locaux."},
 {q:"Pourquoi n'y a-t-il pas de formule fermée pour la régression logistique ?",o:["Le gradient est non linéaire en β à cause de la sigmoïde","XᵀX n'est jamais inversible","Les données sont binaires","Il y a trop de variables"],e:"On ne peut pas isoler β algébriquement : descente de gradient obligatoire."},
 {q:"Pour reconnaître les chiffres de 0 à 9, par quoi remplace-t-on la sigmoïde ?",o:["La fonction Softmax","La fonction ReLU","La fonction logit","La hinge loss"],e:"Softmax donne K probabilités qui somment à 1."},
-{q:"Score z = 0,5 + 2x. Pour quelle valeur de x la probabilité vaut-elle exactement 0,5 ?",n:-0.25,t:0.001,e:"p = 0,5 quand z = 0 : 0,5 + 2x = 0, donc x = −0,25."},
+{g:"logthr",p:{},q:"Score z = 0,5 + 2x. Pour quelle valeur de x la probabilité vaut-elle exactement 0,5 ?",n:-0.25,t:0.001,e:"p = 0,5 quand z = 0 : 0,5 + 2x = 0, donc x = −0,25."},
 {q:"Quelles sont les deux limites de la régression linéaire pour classer ?",o:["Prédictions hors de [0, 1] et grande sensibilité aux points extrêmes","Trop lente et pas assez de paramètres","Elle ne gère pas les variables continues","Elle nécessite toujours un noyau"],e:"C'est tout le point de départ du TP1."},
 {tf:true,q:"Vrai ou faux : un neurone isolé avec une sigmoïde en sortie est exactement une régression logistique.",e:"Vrai : combinaison linéaire puis activation sigmoïde. C'est la brique de base du Deep Learning."}]},
 
@@ -450,18 +474,18 @@ lesson:[
 ["Gradient logistique","Chaîne : ∂Jᵢ/∂β = ∂Jᵢ/∂ŷᵢ · ∂ŷᵢ/∂zᵢ · ∂zᵢ/∂β = (ŷᵢ − yᵢ)/(ŷᵢ(1 − ŷᵢ)) · ŷᵢ(1 − ŷᵢ) · xᵢ = (ŷᵢ − yᵢ)xᵢ. Au total : ∇J = (1/n) Xᵀ(ŷ − y). Même forme qu'en régression linéaire, mais ŷ = σ(Xβ)."],
 ["Application numérique","x = 1, 2, 3 et y = 0, 1, 1. En partant de β = (0 ; 0) : ŷ = 0,5 partout, J = ln 2 ≈ 0,693, ∇J = (−1/6 ; −2/3). Un pas avec η = 1 donne β = (0,167 ; 0,667) : pente positive, cohérent avec y qui croît avec x."]],
 qs:[
-{q:"Ridge, b₁ = 3. Combien vaut β₁ pour λ = 2 ?",n:1,t:0.001,e:"β = b / (1 + λ) = 3 / 3 = 1."},
-{q:"Lasso, b₂ = 1. Combien vaut β₂ pour λ = 1 ?",n:0.5,t:0.001,e:"max(1 − 1/2 ; 0) = 0,5."},
-{q:"Lasso : à partir de quelle valeur de λ le coefficient β₂ (b = 1) devient-il nul ?",n:2,t:0.001,e:"b − λ/2 ≤ 0 dès que λ ≥ 2b = 2."},
-{q:"Lasso : à partir de quelle valeur de λ le coefficient β₁ (b = 3) devient-il nul ?",n:6,t:0.001,e:"λ ≥ 2 × 3 = 6."},
+{g:"ridge",p:{},q:"Ridge, b₁ = 3. Combien vaut β₁ pour λ = 2 ?",n:1,t:0.001,e:"β = b / (1 + λ) = 3 / 3 = 1."},
+{g:"lasso",p:{},q:"Lasso, b₂ = 1. Combien vaut β₂ pour λ = 1 ?",n:0.5,t:0.001,e:"max(1 − 1/2 ; 0) = 0,5."},
+{g:"lassozero",p:{},q:"Lasso : à partir de quelle valeur de λ le coefficient β₂ (b = 1) devient-il nul ?",n:2,t:0.001,e:"b − λ/2 ≤ 0 dès que λ ≥ 2b = 2."},
+{g:"lassozero",p:{},q:"Lasso : à partir de quelle valeur de λ le coefficient β₁ (b = 3) devient-il nul ?",n:6,t:0.001,e:"λ ≥ 2 × 3 = 6."},
 {q:"Un coefficient Ridge peut-il devenir exactement nul pour un λ fini ?",o:["Non : b / (1 + λ) n'atteint jamais 0","Oui, dès que λ > b","Oui, pour λ = 1","Seulement si r = 0"],e:"Ridge divise ; seul le Lasso met à zéro."},
 {q:"Quelle est la forme du domaine Lasso |β₁| + |β₂| ≤ t ?",o:["Un losange dont les coins sont sur les axes","Un disque","Une ellipse","Un carré aux côtés parallèles aux axes"],e:"Les coins (±t ; 0) et (0 ; ±t) attirent la solution : un coefficient nul."},
-{q:"Pour t = 1,5, quelle est la solution Lasso ?",o:["(1,5 ; 0)","(1,42 ; 0,47)","(0,75 ; 0,75)","(3 ; 1)"],e:"Le point du losange le plus proche de (3 ; 1) est le coin (1,5 ; 0). (1,42 ; 0,47) est la solution Ridge."},
+{g:"lassoT",p:{},q:"Pour t = 1,5, quelle est la solution Lasso ?",o:["(1,5 ; 0)","(1,42 ; 0,47)","(0,75 ; 0,75)","(3 ; 1)"],e:"Le point du losange le plus proche de (3 ; 1) est le coin (1,5 ; 0). (1,42 ; 0,47) est la solution Ridge."},
 {q:"Quand les deux variables sont corrélées, comment changent les courbes de niveau ?",o:["Elles deviennent des ellipses allongées : on peut déplacer β dans une direction sans beaucoup augmenter l'erreur","Elles restent des cercles","Elles deviennent des losanges","Elles disparaissent"],e:"C'est la version géométrique de l'instabilité des coefficients vue au TD1."},
 {q:"Que vaut ∂Jᵢ/∂ŷᵢ pour l'entropie croisée ?",o:["(ŷᵢ − yᵢ) / (ŷᵢ(1 − ŷᵢ))","ŷᵢ − yᵢ","yᵢ ln ŷᵢ","ŷᵢ(1 − ŷᵢ)"],e:"Multiplié par σ' = ŷ(1 − ŷ), le dénominateur se simplifie."},
 {q:"Quel est le gradient de l'entropie croisée ?",o:["(1/n) Xᵀ(ŷ − y)","2Xᵀ(Xβ − y)","(XᵀX)⁻¹Xᵀy","Xᵀ(y − ŷ)²"],e:"Même forme que pour la régression linéaire, mais avec ŷ = σ(Xβ)."},
 {q:"x = 1, 2, 3 ; y = 0, 1, 1 ; β = (0 ; 0). Combien vaut J(β) ? (3 décimales)",n:0.693,t:0.002,e:"ŷ = 0,5 pour tous : chaque perte vaut −ln 0,5 = ln 2 ≈ 0,693."},
-{q:"Même situation : quelle est la 2e composante du gradient ? (3 décimales)",n:-0.667,t:0.003,e:"(1/3)[1 × 0,5 + 2 × (−0,5) + 3 × (−0,5)] = (1/3)(−2) ≈ −0,667."},
+{g:"lgrad",p:{},q:"Même situation : quelle est la 2e composante du gradient ? (3 décimales)",n:-0.667,t:0.003,e:"(1/3)[1 × 0,5 + 2 × (−0,5) + 3 × (−0,5)] = (1/3)(−2) ≈ −0,667."},
 {q:"Après un pas de gradient avec η = 1, β₁ vaut environ 0,667. Est-ce cohérent ?",o:["Oui : y passe de 0 à 1 quand x augmente, donc une pente positive","Non, il devrait être négatif","Non, il devrait rester nul","On ne peut pas savoir"],e:"Le modèle commence à associer les grands x à la classe 1."}]},
 
 {id:"tp1",code:"TP1",name:"Tumeurs et régularisation",alt:"Boss · Grotte des tumeurs",boss:1,
@@ -474,12 +498,12 @@ lesson:[
 qs:[
 {q:"On ajoute 5 très grosses tumeurs malignes. Que fait la régression linéaire ?",o:["La droite s'aplatit, le seuil x* augmente : des tumeurs malignes moyennes sont ratées","Rien ne change","Le seuil diminue et tout est mieux classé","Elle devient une sigmoïde"],e:"Les moindres carrés pénalisent ces points pourtant bien classés car ŷ y dépasse largement 1."},
 {q:"Pourquoi la régression logistique est-elle presque insensible à ces grosses tumeurs ?",o:["Pour ces points p̂ ≈ 1, donc la perte −ln p̂ ≈ 0","Elle les supprime automatiquement","Elle utilise la MSE","Elle n'a pas d'intercept"],e:"Un point bien classé et loin de la frontière ne coûte presque rien."},
-{q:"Régression linéaire : intercept_ = −0,4 et coef_ = 0,2. Calcule le seuil x* tel que ŷ = 0,5.",n:4.5,t:0.001,e:"x* = (0,5 − (−0,4)) / 0,2 = 0,9 / 0,2 = 4,5 cm."},
+{g:"seuil",p:{},q:"Régression linéaire : intercept_ = −0,4 et coef_ = 0,2. Calcule le seuil x* tel que ŷ = 0,5.",n:4.5,t:0.001,e:"x* = (0,5 − (−0,4)) / 0,2 = 0,9 / 0,2 = 4,5 cm."},
 {q:"Pourquoi recode-t-on malin = 1 dans Breast Cancer ?",o:["Pour que la classe positive soit celle qu'on veut détecter","Parce que scikit-learn l'exige","Pour équilibrer les classes","Pour standardiser la cible"],e:"Précision et rappel se calculent sur la classe positive : ici, les tumeurs malignes."},
 {q:"Dans scikit-learn, confusion_matrix(y_test, y_pred) renvoie…",o:["[[VN, FP], [FN, VP]]","[[VP, FN], [FP, VN]]","[[VP, FP], [FN, VN]]","[[VN, FN], [FP, VP]]"],e:"Lignes = vraies classes (0 puis 1), colonnes = classes prédites (0 puis 1)."},
 {q:"Pour un outil de dépistage du cancer, quelle mesure privilégier ?",o:["Le rappel","La précision","L'accuracy","Le nombre de vrais négatifs"],e:"Oublier une tumeur maligne (FN) est l'erreur la plus grave."},
 {q:"On baisse le seuil de 0,5 à 0,2. Que se passe-t-il ?",o:["Le rappel augmente, la précision baisse","Le rappel baisse, la précision augmente","Les deux augmentent","Rien ne change"],e:"On déclare plus de tumeurs malignes : moins d'oublis, plus de fausses alertes."},
-{q:"Le coefficient de worst area vaut 0,01. Par combien la cote est-elle multipliée quand worst area augmente de 100 ? (2 décimales)",n:2.72,t:0.01,e:"e^(100 × 0,01) = e¹ ≈ 2,72."},
+{g:"oddsmul",p:{},q:"Le coefficient de worst area vaut 0,01. Par combien la cote est-elle multipliée quand worst area augmente de 100 ? (2 décimales)",n:2.72,t:0.01,e:"e^(100 × 0,01) = e¹ ≈ 2,72."},
 {q:"Pourquoi standardiser avant Ridge ou Lasso ?",o:["La pénalité porte sur la taille des coefficients, qui dépend de l'échelle des variables","Pour accélérer l'affichage","Pour rendre la cible binaire","Ce n'est pas nécessaire"],e:"Sans standardisation, une variable mesurée en grandes unités serait pénalisée injustement peu."},
 {q:"En MCO, AveRooms et AveBedrms ont des coefficients de signes opposés. Pourquoi ?",o:["Elles sont très corrélées : l'une compense l'autre","Les logements avec plus de chambres valent moins","C'est une erreur de calcul","Le Lasso les a modifiés"],e:"C'est la multicolinéarité du TD1 qui réapparaît."},
 {q:"On teste Lasso(alpha = 1). Que se passe-t-il ?",o:["Tous les coefficients sont nuls : l'erreur est divisée par 2n, α = 1 est énorme","Rien de particulier","Les coefficients explosent","On retrouve exactement Ridge(alpha = 1)"],e:"Les deux fonctions de coût de scikit-learn ne sont pas à la même échelle."},
@@ -495,18 +519,18 @@ lesson:[
 ["Seuil, ROC et AUC","Baisser le seuil : rappel ↑, précision ↓. La courbe ROC trace le taux de vrais positifs (rappel) en fonction du taux de faux positifs FP / (FP + VN), pour tous les seuils, de (0 ; 0) à (1 ; 1). AUC = 1 : parfait ; 0,5 : hasard. C'est la probabilité qu'un positif tiré au hasard ait un score plus élevé qu'un négatif. Classes déséquilibrées : split stratifié, class_weight = 'balanced', seuil réglé sur la validation."],
 ["KNN","On cherche les k voisins d'entraînement les plus proches, ils votent (ou on moyenne en régression). Pas d'apprentissage : on stocke les données, tout le calcul se fait à la prédiction, en O(n·p). Distances euclidienne (L2) ou Manhattan (L1). k = 1 : frontière irrégulière (sur-apprentissage) ; k très grand : trop lisse (sous-apprentissage). Standardiser est indispensable, dans un Pipeline. predict_proba = proportion de voisins de chaque classe."]],
 qs:[
-{q:"10 malades sur 1 000 patients. Un modèle répond toujours « sain ». Accuracy en % ?",n:99,t:0.01,e:"990 / 1 000 = 99 %, avec un rappel de 0 : modèle inutile."},
-{q:"Matrice du TP1 : VN = 106, FP = 1, FN = 9, VP = 55. Accuracy ? (3 décimales)",n:0.942,t:0.002,e:"(106 + 55) / 171 = 161 / 171 ≈ 0,942."},
-{q:"Même matrice : précision ? (3 décimales)",n:0.982,t:0.002,e:"VP / (VP + FP) = 55 / 56 ≈ 0,982."},
-{q:"Même matrice : rappel ? (3 décimales)",n:0.859,t:0.002,e:"VP / (VP + FN) = 55 / 64 ≈ 0,859 : 9 tumeurs malignes ratées."},
-{q:"Même matrice : F1 ? (3 décimales)",n:0.917,t:0.002,e:"F1 = 2VP / (2VP + FP + FN) = 110 / 120 ≈ 0,917."},
-{q:"Un modèle qui prédit toujours « bénin » sur ces 171 tumeurs : accuracy ? (3 décimales)",n:0.626,t:0.002,e:"107 bénignes / 171 ≈ 0,626, mais un rappel de 0. Le premier modèle est le seul utile."},
+{g:"rare",p:{},q:"10 malades sur 1 000 patients. Un modèle répond toujours « sain ». Accuracy en % ?",n:99,t:0.01,e:"990 / 1 000 = 99 %, avec un rappel de 0 : modèle inutile."},
+{g:"conf",p:{ask:"acc"},q:"Matrice du TP1 : VN = 106, FP = 1, FN = 9, VP = 55. Accuracy ? (3 décimales)",n:0.942,t:0.002,e:"(106 + 55) / 171 = 161 / 171 ≈ 0,942."},
+{g:"conf",p:{ask:"prec"},q:"Même matrice : précision ? (3 décimales)",n:0.982,t:0.002,e:"VP / (VP + FP) = 55 / 56 ≈ 0,982."},
+{g:"conf",p:{ask:"rec"},q:"Même matrice : rappel ? (3 décimales)",n:0.859,t:0.002,e:"VP / (VP + FN) = 55 / 64 ≈ 0,859 : 9 tumeurs malignes ratées."},
+{g:"conf",p:{ask:"f1"},q:"Même matrice : F1 ? (3 décimales)",n:0.917,t:0.002,e:"F1 = 2VP / (2VP + FP + FN) = 110 / 120 ≈ 0,917."},
+{g:"conf",p:{ask:"neg"},q:"Un modèle qui prédit toujours « bénin » sur ces 171 tumeurs : accuracy ? (3 décimales)",n:0.626,t:0.002,e:"107 bénignes / 171 ≈ 0,626, mais un rappel de 0. Le premier modèle est le seul utile."},
 {q:"Pour un filtre anti-spam, quelle métrique surveiller ?",o:["La précision","Le rappel","L'accuracy","Aucune"],e:"Bloquer un vrai mail (FP) est l'erreur la plus grave."},
 {q:"Que signifie une AUC de 0,5 ?",o:["Le modèle ne fait pas mieux que le hasard","Le modèle est parfait","La moitié des points sont mal classés au seuil 0,5","Le rappel vaut 0,5"],e:"La courbe ROC suit alors la diagonale."},
 {q:"Sur quels axes trace-t-on la courbe ROC ?",o:["Taux de faux positifs en abscisse, taux de vrais positifs en ordonnée","Précision et rappel","Seuil et accuracy","k et erreur"],e:"Chaque point correspond à un seuil. Meilleur modèle : proche du coin en haut à gauche."},
-{q:"Exercice KNN : on classe (3 ; 3). Le plus proche est H (2,5 ; 3), classe 0. Quelle classe avec k = 1 ?",o:["0","1"],fix:1,e:"H est à distance 0,5 : avec k = 1, on prend sa classe."},
-{q:"Même exercice avec k = 3. Les 3 plus proches sont H (0,5, classe 0), G (1, classe 1) et D (≈ 1,41, classe 1). Quelle classe ?",o:["1","0"],fix:1,e:"Vote : deux voix pour 1, une pour 0. La décision change avec k."},
-{q:"Distance euclidienne entre A (1 ; 1) et (3 ; 3) ? (2 décimales)",n:2.83,t:0.01,e:"√(2² + 2²) = √8 ≈ 2,83."},
+{g:"knn",p:{k:1},q:"Exercice KNN : on classe (3 ; 3). Le plus proche est H (2,5 ; 3), classe 0. Quelle classe avec k = 1 ?",o:["0","1"],fix:1,e:"H est à distance 0,5 : avec k = 1, on prend sa classe."},
+{g:"knn",p:{k:3},q:"Même exercice avec k = 3. Les 3 plus proches sont H (0,5, classe 0), G (1, classe 1) et D (≈ 1,41, classe 1). Quelle classe ?",o:["1","0"],fix:1,e:"Vote : deux voix pour 1, une pour 0. La décision change avec k."},
+{g:"knn",p:{k:"dist"},q:"Distance euclidienne entre A (1 ; 1) et (3 ; 3) ? (2 décimales)",n:2.83,t:0.01,e:"√(2² + 2²) = √8 ≈ 2,83."},
 {q:"Pourquoi l'accuracy d'entraînement vaut-elle 1 avec k = 1 ?",o:["Chaque point d'entraînement est son propre plus proche voisin","Parce que k = 1 est optimal","Parce que les données sont standardisées","C'est une coïncidence"],e:"Signe typique de sur-apprentissage."},
 {q:"Sans standardisation, worst area (~1 000) et mean texture (~20). Que se passe-t-il pour KNN ?",o:["La distance ne dépend presque que de worst area","Les deux variables comptent pareil","KNN refuse de s'entraîner","La frontière devient circulaire"],e:"La variable à grande échelle écrase l'autre dans le calcul de distance."},
 {q:"KNN est dit « paresseux ». Conséquence ?",o:["Rapide à entraîner, lent à prédire sur de gros jeux de données","Lent à entraîner, rapide à prédire","Il n'a besoin d'aucune donnée","Il ne peut pas prédire de probabilités"],e:"Chaque prédiction calcule la distance à tous les points d'entraînement."},
@@ -522,17 +546,17 @@ lesson:[
 ["L'astuce du noyau","Le SVM n'utilise que des produits scalaires entre points. Un noyau K(x, x') = φ(x)·φ(x') les calcule sans construire φ. Linéaire, polynomial (degré d), RBF exp(−γ‖x − x'‖²) (dimension infinie, noyau par défaut). γ grand : influence très locale, frontière irrégulière. Mercer : K symétrique et matrice semi-définie positive. La distance ‖x − x'‖ n'est pas un noyau valide."],
 ["En pratique","Standardiser dans un Pipeline, régler C et γ par GridSearchCV sur une échelle logarithmique. Pas de probabilité par défaut : decision_function donne le score, suffisant pour la courbe ROC (probability = True existe mais ralentit). Nom de paramètre dans un pipeline : svc__C."]],
 qs:[
-{q:"w = (1 ; 1), b = −4, x = (4 ; 3). Combien vaut le score f(x) ?",n:3,t:0.001,e:"4 + 3 − 4 = 3 : x est du côté positif."},
-{q:"Même point : distance à la frontière f(x) / ‖w‖ ? (2 décimales)",n:2.12,t:0.01,e:"‖w‖ = √2 ≈ 1,414 ; 3 / 1,414 ≈ 2,12."},
-{q:"Hinge loss d'un point y = +1 avec f(x) = 0,5 ?",n:0.5,t:0.001,e:"max(0 ; 1 − 0,5) = 0,5 : bien classé mais dans la marge."},
-{q:"Hinge loss d'un point y = +1 avec f(x) = −1 ?",n:2,t:0.001,e:"max(0 ; 1 − (−1)) = 2 : mal classé."},
+{g:"svm",p:{ask:"f"},q:"w = (1 ; 1), b = −4, x = (4 ; 3). Combien vaut le score f(x) ?",n:3,t:0.001,e:"4 + 3 − 4 = 3 : x est du côté positif."},
+{g:"svm",p:{ask:"dist"},q:"Même point : distance à la frontière f(x) / ‖w‖ ? (2 décimales)",n:2.12,t:0.01,e:"‖w‖ = √2 ≈ 1,414 ; 3 / 1,414 ≈ 2,12."},
+{g:"hinge",p:{},q:"Hinge loss d'un point y = +1 avec f(x) = 0,5 ?",n:0.5,t:0.001,e:"max(0 ; 1 − 0,5) = 0,5 : bien classé mais dans la marge."},
+{g:"hinge",p:{},q:"Hinge loss d'un point y = +1 avec f(x) = −1 ?",n:2,t:0.001,e:"max(0 ; 1 − (−1)) = 2 : mal classé."},
 {q:"Hinge loss d'un point bien classé hors de la marge (y·f(x) ≥ 1) ?",n:0,t:0.001,e:"Exactement 0 : ce point n'influence pas du tout la frontière (contrairement à l'entropie croisée, jamais nulle)."},
 {q:"Quels points déterminent la frontière d'un SVM ?",o:["Les vecteurs de support","Tous les points","Les points les plus éloignés","Les centres des classes"],e:"On peut déplacer les autres sans changer la frontière : d'où le nom Support Vector Machine."},
 {q:"On augmente fortement C. Effet ?",o:["Marge plus étroite, moins de vecteurs de support, risque de sur-apprentissage","Marge plus large","Plus de vecteurs de support","Aucun effet"],e:"Les erreurs d'entraînement coûtent cher : le SVM colle aux données."},
 {q:"Noyau RBF avec γ très grand. Que voit-on ?",o:["Frontière très irrégulière autour des points : sur-apprentissage","Frontière presque droite","Sous-apprentissage","Aucun vecteur de support"],e:"Chaque point n'influence que son voisinage immédiat."},
 {q:"Quel est l'intérêt de l'astuce du noyau ?",o:["Calculer le produit scalaire dans un espace transformé sans construire les nouvelles variables","Accélérer KNN","Supprimer les vecteurs de support","Obtenir des probabilités"],e:"Pour le RBF, l'espace transformé est même de dimension infinie."},
 {q:"Comment obtenir un score pour tracer la courbe ROC d'un SVC ?",o:["decision_function","predict","n_support_","fit_transform"],e:"Le score f(x) suffit à faire varier le seuil."},
-{q:"GridSearchCV : C ∈ {0,1 ; 1 ; 10 ; 100}, γ ∈ {0,001 ; 0,01 ; 0,1 ; 1}, cv = 5. Combien d'entraînements au total, réentraînement final compris ?",n:81,t:0,e:"16 combinaisons × 5 plis = 80, plus 1 réentraînement sur tout le train = 81."},
+{g:"grid",p:{two:1},q:"GridSearchCV : C ∈ {0,1 ; 1 ; 10 ; 100}, γ ∈ {0,001 ; 0,01 ; 0,1 ; 1}, cv = 5. Combien d'entraînements au total, réentraînement final compris ?",n:81,t:0,e:"16 combinaisons × 5 plis = 80, plus 1 réentraînement sur tout le train = 81."},
 {q:"Pourquoi la distance K(x, x') = ‖x − x'‖ n'est-elle pas un noyau valide ?",o:["Sa matrice n'est pas semi-définie positive (valeur propre −1)","Elle n'est pas symétrique","Elle est toujours nulle","Elle est trop lente"],e:"Pour deux points à distance 1, la matrice [[0, 1], [1, 0]] a les valeurs propres 1 et −1 : le théorème de Mercer n'est pas vérifié."},
 {q:"Comment le SVM code-t-il les deux classes ?",o:["−1 et +1","0 et 1","1 et 2","Bénin et malin"],e:"Cela permet d'écrire la hinge loss avec y·f(x)."},
 {tf:false,q:"Vrai ou faux : le SVM, comme les arbres, n'a pas besoin de standardisation.",e:"Faux : il repose sur des distances et produits scalaires. Standardisation indispensable, comme pour KNN."}]},
@@ -551,7 +575,7 @@ qs:[
 {q:"Sur make_moons, que donne le SVM à noyau linéaire ?",o:["Une droite, inadaptée à la forme en croissants","Une frontière parfaite","Une frontière en îlots","Aucune frontière"],e:"Le noyau RBF permet une frontière courbe."},
 {q:"RBF, γ = 1 : on passe C de 0,1 à 100. Le nombre de vecteurs de support…",o:["Diminue","Augmente","Ne change pas","Devient nul"],e:"La marge se rétrécit : moins de points sont dedans ou du mauvais côté."},
 {q:"C = 1, γ = 100. Qu'observe-t-on ?",o:["Accuracy d'entraînement très haute, test nettement plus bas : sur-apprentissage","Les deux accuracies basses","Les deux accuracies égales et hautes","Une frontière droite"],e:"La frontière entoure chaque point d'entraînement."},
-{q:"GridSearchCV pour la logistique : 5 valeurs de C, cv = 5. Combien d'entraînements, réentraînement final compris ?",n:26,t:0,e:"5 × 5 = 25, plus 1 = 26."},
+{g:"grid",p:{},q:"GridSearchCV pour la logistique : 5 valeurs de C, cv = 5. Combien d'entraînements, réentraînement final compris ?",n:26,t:0,e:"5 × 5 = 25, plus 1 = 26."},
 {q:"Pour calculer l'AUC du SVM, que donner à roc_auc_score ?",o:["decision_function(Xa_test)","predict(Xa_test)","predict_proba(Xa_test)[:, 1] sans autre option","n_support_"],e:"Sans probability = True, SVC n'a pas de predict_proba ; le score suffit."},
 {q:"Pour réduire le sur-apprentissage de KNN, on…",o:["Augmente k","Diminue k","Retire la standardisation","Augmente C"],e:"Plus de voisins votent : la frontière se lisse."},
 {q:"Pour réduire le sur-apprentissage d'un SVM RBF, on…",o:["Diminue C et/ou γ","Augmente C et γ","Augmente uniquement γ","Retire le noyau"],e:"Marge plus large et influence plus étendue de chaque point."},
@@ -567,12 +591,12 @@ lesson:[
 qs:[
 {q:"Indice de Gini d'un nœud pur ?",n:0,t:0.001,e:"Une seule classe : 1 − 1² = 0."},
 {q:"Indice de Gini d'un nœud moitié-moitié (2 classes) ?",n:0.5,t:0.001,e:"2 × 0,5 × 0,5 = 0,5."},
-{q:"Racine : 148 malins sur 398. Indice de Gini ? (3 décimales)",n:0.467,t:0.002,e:"p = 0,372 ; 2 × 0,372 × 0,628 ≈ 0,467."},
+{g:"gini",p:{},q:"Racine : 148 malins sur 398. Indice de Gini ? (3 décimales)",n:0.467,t:0.002,e:"p = 0,372 ; 2 × 0,372 × 0,628 ≈ 0,467."},
 {q:"Exercice : 5 tumeurs bénignes et 5 malignes. Gini de la racine ?",n:0.5,t:0.001,e:"Moitié-moitié."},
-{q:"Question « Taille ≥ 3,25 ? » : à gauche 4 B, à droite 1 B et 5 M. Gini pondéré ? (3 décimales)",n:0.167,t:0.002,e:"Gauche pur (0). Droite : 2 × 1/6 × 5/6 ≈ 0,278. Pondéré : 6/10 × 0,278 ≈ 0,167."},
-{q:"Question « Texture ≥ 20 ? » : oui → 2 B, 3 M ; non → 3 B, 2 M. Gini pondéré ? (2 décimales)",n:0.48,t:0.002,e:"Chaque fils : 2 × 0,4 × 0,6 = 0,48 ; pondéré 0,5 × 0,48 + 0,5 × 0,48 = 0,48."},
-{q:"Laquelle de ces deux questions l'arbre choisit-il ?",qo:"Entre « Taille ≥ 3,25 ? » et « Texture ≥ 20 ? », quelle question l'arbre choisit-il comme première coupure ?",o:["Taille ≥ 3,25","Texture ≥ 20"],fix:1,e:"Gini pondéré le plus petit : 0,167 contre 0,48."},
-{q:"Arbre de profondeur 1 avec cette question : tumeur de 3,4 cm, texture 20. Prédiction ?",o:["Maligne","Bénigne"],fix:1,e:"3,4 ≥ 3,25 : on va dans le fils 1 B / 5 M, classe majoritaire maligne."},
+{g:"ginisplit",p:{},q:"Question « Taille ≥ 3,25 ? » : à gauche 4 B, à droite 1 B et 5 M. Gini pondéré ? (3 décimales)",n:0.167,t:0.002,e:"Gauche pur (0). Droite : 2 × 1/6 × 5/6 ≈ 0,278. Pondéré : 6/10 × 0,278 ≈ 0,167."},
+{g:"ginisplit",p:{},q:"Question « Texture ≥ 20 ? » : oui → 2 B, 3 M ; non → 3 B, 2 M. Gini pondéré ? (2 décimales)",n:0.48,t:0.002,e:"Chaque fils : 2 × 0,4 × 0,6 = 0,48 ; pondéré 0,5 × 0,48 + 0,5 × 0,48 = 0,48."},
+{g:"split2",p:{},q:"Laquelle de ces deux questions l'arbre choisit-il ?",qo:"Entre « Taille ≥ 3,25 ? » et « Texture ≥ 20 ? », quelle question l'arbre choisit-il comme première coupure ?",o:["Taille ≥ 3,25","Texture ≥ 20"],fix:1,e:"Gini pondéré le plus petit : 0,167 contre 0,48."},
+{g:"treepred",p:{},q:"Arbre de profondeur 1 avec cette question : tumeur de 3,4 cm, texture 20. Prédiction ?",o:["Maligne","Bénigne"],fix:1,e:"3,4 ≥ 3,25 : on va dans le fils 1 B / 5 M, classe majoritaire maligne."},
 {tf:false,q:"Vrai ou faux : il faut standardiser les variables avant un arbre de décision.",e:"Faux : chaque question porte sur une seule variable et un seuil ; changer d'échelle déplace juste le seuil."},
 {q:"Quelle forme a la frontière d'un arbre ?",o:["Des rectangles aux côtés parallèles aux axes","Une droite oblique","Un cercle","Une courbe lisse"],e:"Une frontière en escalier."},
 {q:"Arbre sans aucune limite de profondeur. Que se passe-t-il ?",o:["Il pousse jusqu'aux feuilles pures : train = 1, sur-apprentissage","Il reste à une seule question","Il sous-apprend","Il devient une forêt"],e:"La frontière entoure les points isolés."},
@@ -588,12 +612,12 @@ lesson:[
 ["Ensembles et bilan","RandomForestClassifier(n_estimators = 300) et HistGradientBoostingClassifier. feature_importances_ classe les variables. cross_val_score(…, scoring = 'roc_auc') donne moyenne et écart-type : si les écarts entre modèles sont plus petits que les écarts-types, ils ne sont pas significatifs. Standardisation : logistique (conseillée), KNN et SVM (indispensable) ; arbres, forêts, boosting : inutile."]],
 qs:[
 {q:"La racine affiche value = [250, 148]. Combien d'échantillons contient-elle ?",n:398,t:0,e:"250 bénins + 148 malins = 398, soit 70 % des 569 tumeurs."},
-{q:"Un nœud a value = [230, 20]. Indice de Gini ? (3 décimales)",n:0.147,t:0.002,e:"1 − (230/250)² − (20/250)² = 1 − 0,8464 − 0,0064 ≈ 0,147."},
+{g:"gini",p:{},q:"Un nœud a value = [230, 20]. Indice de Gini ? (3 décimales)",n:0.147,t:0.002,e:"1 − (230/250)² − (20/250)² = 1 − 0,8464 − 0,0064 ≈ 0,147."},
 {q:"Pourquoi faire une coupure dont les deux feuilles prédisent « bénin » ?",o:["Les feuilles sont plus pures (Gini plus bas) : l'arbre isole une zone presque sans malins","C'est une erreur de l'algorithme","Pour équilibrer l'arbre","Pour atteindre la profondeur maximale"],e:"Le critère est la pureté, pas le changement de classe prédite."},
 {q:"On place un StandardScaler devant l'arbre. L'accuracy de test…",o:["Ne change pas","Augmente beaucoup","Baisse beaucoup","Devient 1"],e:"Contrairement à KNN au TP2 : les seuils s'adaptent à l'échelle."},
 {q:"Pourquoi les résultats ne changent-ils plus au-delà d'une certaine profondeur ?",o:["Toutes les feuilles sont déjà pures : l'arbre ne peut plus couper","scikit-learn bloque la profondeur","Le jeu de test est trop petit","Le Gini devient négatif"],e:"L'arbre a atteint sa taille maximale sur ces données."},
 {q:"Rôle de min_samples_leaf ?",o:["Imposer un nombre minimal d'échantillons par feuille","Fixer la profondeur","Choisir le critère de Gini","Fixer le nombre d'arbres"],e:"Il empêche les feuilles construites pour un seul point : une régularisation."},
-{q:"GridSearchCV : 6 valeurs de max_depth × 4 de min_samples_leaf, cv = 5. Combien d'entraînements, réentraînement final compris ?",n:121,t:0,e:"24 combinaisons × 5 = 120, plus 1 = 121."},
+{g:"grid",p:{two:1},q:"GridSearchCV : 6 valeurs de max_depth × 4 de min_samples_leaf, cv = 5. Combien d'entraînements, réentraînement final compris ?",n:121,t:0,e:"24 combinaisons × 5 = 120, plus 1 = 121."},
 {q:"La variable de la racine change selon random_state. Quel problème ?",o:["L'interprétation d'un arbre seul est fragile","Le modèle est faux","Il faut standardiser","Il faut augmenter la profondeur"],e:"Instabilité : un petit changement de données change l'arbre."},
 {q:"Pourquoi une forêt aléatoire est-elle moins instable ?",o:["Elle fait voter de nombreux arbres entraînés sur des échantillons et variables tirés au hasard","Elle utilise un seul arbre très profond","Elle standardise les données","Elle corrige les erreurs arbre après arbre"],e:"La dernière proposition décrit le boosting."},
 {q:"Quels modèles n'ont pas besoin de standardisation ?",o:["Arbre, forêt aléatoire et boosting","KNN et SVM","Régression logistique uniquement","Tous les modèles"],e:"Ils comparent une variable à un seuil, jamais des distances."},
@@ -615,7 +639,7 @@ cm3:[
 {q:"Quelle est la perte d'entropie croisée d'une observation ?",o:["−[y ln ŷ + (1 − y) ln(1 − ŷ)]","(y − ŷ)²","max(0, 1 − yŷ)","|y − ŷ|"],e:"La 3e est la hinge loss du SVM, la 2e la MSE, la 4e la MAE."},
 {q:"Combien vaut le logit ln(p / (1 − p)) pour p = 0,5 ?",n:0,t:0.001,e:"Cote = 1, et ln 1 = 0 : on est exactement sur la frontière (z = 0)."}],
 td2:[
-{q:"Ridge sous contrainte, t = 3 : β₁ = 3t/√10. Valeur ? (2 décimales)",n:2.85,t:0.01,e:"Le point du cercle de rayon 3 le plus proche de (3 ; 1) est (3 ; 1) × 3/√10 ≈ (2,85 ; 0,95). Aucun coefficient nul."}],
+{g:"ridgeT",p:{},q:"Ridge sous contrainte, t = 3 : β₁ = 3t/√10. Valeur ? (2 décimales)",n:2.85,t:0.01,e:"Le point du cercle de rayon 3 le plus proche de (3 ; 1) est (3 ; 1) × 3/√10 ≈ (2,85 ; 0,95). Aucun coefficient nul."}],
 tp1:[
 {q:"Quelle pénalité LogisticRegression de scikit-learn applique-t-elle par défaut ?",o:["L2, réglée par C","Aucune","L1","Elastic-Net"],e:"C = 1/λ ; C = 1 par défaut."}],
 cm4:[
@@ -1269,6 +1293,84 @@ const GLOSS=[
 ["forêt aléatoire","cm6-ensembles"],["forêts aléatoires","cm6-ensembles"],["Random Forest","cm6-ensembles"],["boosting","cm6-ensembles"],["XGBoost","cm6-ensembles"],["feature_importances_","tp3-ensembles"],["cross_val_score","tp3-bilan"],
 ["RMSE","td1-p2"],["MAE","td1-p5"],["MSE","td1-p5"],["outliers","td1-p5"],["California Housing","td1-objectifs"],["Breast Cancer","tp1-cancer"],["make_moons","tp2-svm"],["worst area","tp1-cancer"]];
 
+/* Exercices générés : chaque question {g:"nom",p:{…}} est recréée avec des valeurs aléatoires à chaque partie.
+   Un générateur renvoie {q, e, n,t | o | tf, fig?, side?} ; fig = HTML ou SVG (classes fk/fa/fp/ft, qtab). */
+const GEN=(()=>{
+const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)];
+const rd=(v,d)=>Math.round(v*10**d)/10**d,f=(v,d)=>(d==null?String(v):rd(v,d).toFixed(d)).replace(".",",").replace(/^-0(,0+)?$/,"0$1").replace(/^-/,"−");
+const tab=(h,rows)=>'<table class="qtab"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+const node=(t,a,b,cls)=>'<div class="tn '+(cls||"")+'"><b>'+t+'</b><span>'+a+' B · '+b+' M</span></div>';
+function scatter(pts,qp){const S=34,O=26,W=O*2+S*6;let g="";
+  for(let i=0;i<=6;i++)g+='<line x1="'+(O+i*S)+'" y1="'+O+'" x2="'+(O+i*S)+'" y2="'+(O+6*S)+'" class="grid"/><line x1="'+O+'" y1="'+(O+i*S)+'" x2="'+(O+6*S)+'" y2="'+(O+i*S)+'" class="grid"/><text x="'+(O+i*S)+'" y="'+(W-6)+'" class="ax">'+i+'</text><text x="8" y="'+(O+(6-i)*S+4)+'" class="ax">'+i+'</text>';
+  pts.forEach(p=>{const x=O+p.x*S,y=O+(6-p.y)*S;g+=(p.c?'<path d="M'+(x-7)+' '+(y-7)+'l14 14m0-14l-14 14" class="fa-s"/>':'<circle cx="'+x+'" cy="'+y+'" r="7" class="fk"/>')+'<text x="'+(x+9)+'" y="'+(y-8)+'" class="ft">'+p.n+'</text>';});
+  const x=O+qp.x*S,y=O+(6-qp.y)*S;g+='<rect x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="16" class="fa" transform="rotate(45 '+x+' '+y+')"/><text x="'+(x+10)+'" y="'+(y+18)+'" class="ft">?</text>';
+  return '<svg viewBox="0 0 '+W+' '+W+'" class="qsvg" role="img" aria-label="Points d’entraînement et point à classer">'+g+'</svg><p class="leg"><i class="dot"></i> classe 0 <i class="crs">×</i> classe 1 <i class="dia"></i> point à classer</p>';}
+const gini=(a,b)=>{const n=a+b;return 1-(a/n)**2-(b/n)**2;};
+const G={
+ conf(p){const VN=ri(60,180),FP=ri(1,20),FN=ri(2,25),VP=ri(20,90),N=VN+FP+FN+VP;
+  const fig=tab(["","Prédit négatif","Prédit positif"],[["<b>Réel négatif</b>","VN = "+VN,"FP = "+FP],["<b>Réel positif</b>","FN = "+FN,"VP = "+VP]]);
+  const A={acc:["l’accuracy",(VP+VN)/N,"(VP + VN) / total = "+(VP+VN)+" / "+N],prec:["la précision",VP/(VP+FP),"VP / (VP + FP) = "+VP+" / "+(VP+FP)],rec:["le rappel",VP/(VP+FN),"VP / (VP + FN) = "+VP+" / "+(VP+FN)],
+   f1:["le F1",2*VP/(2*VP+FP+FN),"2VP / (2VP + FP + FN) = "+(2*VP)+" / "+(2*VP+FP+FN)],neg:["l’accuracy d’un modèle qui prédit toujours « négatif »",(VN+FP)/N,"il a raison sur tous les négatifs : (VN + FP) / total = "+(VN+FP)+" / "+N+", avec un rappel de 0"]}[p.ask];
+  const v=rd(A[1],3);return {q:"Avec cette matrice de confusion (classe positive = malade), calcule "+A[0]+" (3 décimales).",n:v,t:0.002,e:A[2]+" ≈ "+f(v,3)+".",fig,side:"right"};},
+ rare(){const N=pick([500,800,1000,1200,2000]),m=ri(5,30),v=rd((N-m)/N*100,1);
+  return {q:m+" malades sur "+N+" patients. Un modèle répond toujours « sain ». Quelle est son accuracy en % (1 décimale) ?",n:v,t:0.05,e:(N-m)+" / "+N+" = "+f(v,1)+" %, alors qu’il ne détecte aucun malade : l’accuracy trompe quand les classes sont déséquilibrées."};},
+ knn(p){let pts,qp,ds,ok=false;const names="ABCDEFGH";
+  while(!ok){const used=new Set();pts=[];qp={x:ri(2,4),y:ri(2,4)};used.add(qp.x+","+qp.y);
+   for(let i=0;i<8;i++){let x,y;do{x=ri(0,6);y=ri(0,6);}while(used.has(x+","+y));used.add(x+","+y);pts.push({n:names[i],x,y,c:ri(0,1)});}
+   ds=pts.map(o=>({o,d:Math.hypot(o.x-qp.x,o.y-qp.y)})).sort((a,b)=>a.d-b.d);ok=ds[0].d<ds[1].d-1e-9&&ds[2].d<ds[3].d-1e-9&&pts.some(o=>o.c)&&pts.some(o=>!o.c);
+   if(ok&&p.k===3){const c=ds.slice(0,3).reduce((s,x)=>s+x.o.c,0);ok=ds[0].o.c!==(c>=2?1:0);}}
+  const fig=scatter(pts,qp),Q="("+qp.x+" ; "+qp.y+")";
+  if(p.k==="dist"){const o=pick(pts),v=rd(Math.hypot(o.x-qp.x,o.y-qp.y),2);return {q:"Distance euclidienne entre "+o.n+" ("+o.x+" ; "+o.y+") et le point à classer "+Q+" (2 décimales) ?",n:v,t:0.01,e:"√(("+o.x+" − "+qp.x+")² + ("+o.y+" − "+qp.y+")²) = √"+((o.x-qp.x)**2+(o.y-qp.y)**2)+" ≈ "+f(v,2)+".",fig,side:"left"};}
+  const k=p.k,top=ds.slice(0,k),c=k===1?top[0].o.c:(top.reduce((s,x)=>s+x.o.c,0)>=2?1:0);
+  return {q:"KNN, distance euclidienne : quelle classe prédit-on pour "+Q+" avec k = "+k+" ?",o:[String(c),String(1-c)],e:"Les "+(k===1?"plus proche voisin est ":k+" plus proches voisins sont ")+top.map(x=>x.o.n+" (classe "+x.o.c+", d ≈ "+f(x.d,2)+")").join(", ")+(k>1?" : vote majoritaire → classe "+c:" → classe "+c)+".",fig,side:"left"};},
+ svm(p){let w1,w2,b,x1,x2,fx;do{w1=ri(1,3);w2=ri(-2,3)||1;b=ri(-10,-2);x1=ri(0,6);x2=ri(0,6);fx=w1*x1+w2*x2+b;}while(fx===0);
+  const nw=Math.hypot(w1,w2),W="w = ("+f(w1)+" ; "+f(w2)+"), b = "+f(b)+", x = ("+x1+" ; "+x2+")";
+  if(p.ask==="f")return {q:"SVM : "+W+". Combien vaut le score f(x) = w·x + b ?",n:fx,t:0,e:f(w1)+" × "+x1+" + ("+f(w2)+") × "+x2+" + ("+f(b)+") = "+f(fx)+(fx>0?" : côté positif.":" : côté négatif.")};
+  const v=rd(fx/nw,2);return {q:"SVM : "+W+". Distance signée de x à la frontière, f(x) / ‖w‖ (2 décimales) ?",n:v,t:0.01,e:"f(x) = "+f(fx)+", ‖w‖ = √"+(w1*w1+w2*w2)+" ≈ "+f(nw,3)+", donc "+f(v,2)+"."};},
+ hinge(){const y=pick([1,-1]),fx=pick([-2,-1.5,-1,-0.5,0,0.5,1.5,2]),v=Math.max(0,1-y*fx);
+  return {q:"Hinge loss d’un point de classe y = "+(y>0?"+1":"−1")+" dont le score vaut f(x) = "+f(fx)+" ?",n:v,t:0.001,e:"max(0 ; 1 − y·f(x)) = max(0 ; 1 − ("+(y>0?"+1":"−1")+") × ("+f(fx)+")) = "+f(v)+(v===0?" : bien classé hors de la marge.":v<=1?" : bien classé mais dans la marge.":" : mal classé.")};},
+ gini(){const a=ri(20,280),b=ri(10,200),v=rd(gini(a,b),3);
+  return {q:"Un nœud contient value = ["+a+", "+b+"]. Quel est son indice de Gini (3 décimales) ?",n:v,t:0.002,e:"1 − ("+a+"/"+(a+b)+")² − ("+b+"/"+(a+b)+")² ≈ "+f(v,3)+".",fig:'<div class="tree">'+node("Nœud",a,b)+'</div>',side:"right"};},
+ ginisplit(){const a1=ri(2,12),b1=ri(0,6),a2=ri(0,6),b2=ri(2,12),n=a1+b1+a2+b2,v=rd((a1+b1)/n*gini(a1,b1)+(a2+b2)/n*gini(a2,b2),3);
+  return {q:"Cette question coupe "+n+" tumeurs comme sur le schéma (B = bénigne, M = maligne). Gini pondéré des deux fils (3 décimales) ?",n:v,t:0.002,
+   e:"Gauche : "+f(gini(a1,b1),3)+", droite : "+f(gini(a2,b2),3)+". Pondéré : "+(a1+b1)+"/"+n+" × "+f(gini(a1,b1),3)+" + "+(a2+b2)+"/"+n+" × "+f(gini(a2,b2),3)+" ≈ "+f(v,3)+".",
+   fig:'<div class="tree">'+node("Racine",a1+a2,b1+b2)+'<div class="tk">'+node("Oui",a1,b1)+node("Non",a2,b2)+'</div></div>',side:"right"};},
+ split2(){let s;do{const mk=()=>{const a1=ri(1,9),b1=ri(0,6),a2=ri(0,6),b2=ri(1,9);return {a1,b1,a2,b2,g:((a1+b1)*gini(a1,b1)+(a2+b2)*gini(a2,b2))/(a1+b1+a2+b2)};};s=[mk(),mk()];}while(Math.abs(s[0].g-s[1].g)<0.04||s[0].a1+s[0].a2!==s[1].a1+s[1].a2||s[0].b1+s[0].b2!==s[1].b1+s[1].b2);
+  const w=s[0].g<s[1].g?0:1,lab=["Question A","Question B"];
+  const fig='<div class="tree two">'+s.map((x,i)=>'<div><b class="tl">'+lab[i]+'</b><div class="tk">'+node("Oui",x.a1,x.b1)+node("Non",x.a2,x.b2)+'</div></div>').join("")+'</div>';
+  return {q:"Deux questions candidates coupent les mêmes tumeurs (schéma). Laquelle l’arbre choisit-il ?",qo:"Deux questions candidates coupent les mêmes tumeurs (schéma). Laquelle l’arbre choisit-il, A ou B ?",o:[lab[w],lab[1-w]],e:"Gini pondéré : A ≈ "+f(s[0].g,3)+", B ≈ "+f(s[1].g,3)+". On garde le plus petit : "+lab[w]+".",fig,side:"right"};},
+ treepred(){const th=pick([2.5,3,3.25,3.5,4]),a1=ri(3,8),b1=ri(0,2),a2=ri(0,2),b2=ri(3,8),x=rd(th+pick([-0.6,-0.3,-0.1,0.1,0.3,0.6]),2),yes=x>=th,cls=yes?(a1>=b1?"Bénigne":"Maligne"):(a2>=b2?"Bénigne":"Maligne");
+  return {q:"Arbre de profondeur 1 « Taille ≥ "+f(th)+" cm ? » (schéma). Quelle classe prédit-il pour une tumeur de "+f(x)+" cm ?",o:[cls,cls==="Maligne"?"Bénigne":"Maligne"],e:f(x)+(yes?" ≥ ":" < ")+f(th)+" : on va dans la feuille « "+(yes?"Oui":"Non")+" », dont la classe majoritaire est "+cls.toLowerCase()+".",
+   fig:'<div class="tree">'+node("Taille ≥ "+f(th)+" ?",a1+a2,b1+b2)+'<div class="tk">'+node("Oui",a1,b1)+node("Non",a2,b2)+'</div></div>',side:"right"};},
+ err(p){const n=ri(4,5),y=[],yh=[];for(let i=0;i<n;i++){const a=ri(10,30);y.push(a);yh.push(a+ri(-3,3));}const e=y.map((v,i)=>v-yh[i]);
+  const v=p.ask==="rmse"?rd(Math.sqrt(e.reduce((s,x)=>s+x*x,0)/n),2):rd(e.reduce((s,x)=>s+Math.abs(x),0)/n,2);
+  return {q:"Avec ces valeurs réelles et prédites, calcule la "+(p.ask==="rmse"?"RMSE":"MAE")+" (2 décimales).",n:v,t:0.01,e:"Erreurs : "+e.join(" ; ")+". "+(p.ask==="rmse"?"Moyenne des carrés = "+f(e.reduce((s,x)=>s+x*x,0)/n,2)+", racine ≈ ":"Moyenne des valeurs absolues = ")+f(v,2)+".",fig:tab(["i","y","ŷ"],y.map((v,i)=>[i+1,v,yh[i]])),side:"right"};},
+ ridge(){const b=pick([1,1.5,2,2.5,3,4,5]),l=pick([0.5,1,1.5,2,3,4]),v=rd(b/(1+l),2);return {q:"Ridge, cas à une variable : valeur MCO b = "+f(b)+", λ = "+f(l)+". Combien vaut β_Ridge = b / (1 + λ) (2 décimales) ?",n:v,t:0.01,e:f(b)+" / "+f(1+l)+" ≈ "+f(v,2)+" : Ridge divise, sans jamais atteindre 0."};},
+ lasso(){const b=pick([1,1.5,2,2.5,3,4]),l=pick([0.5,1,2,3,4,6]),v=rd(Math.max(b-l/2,0),2);return {q:"Lasso, cas à une variable : b = "+f(b)+", λ = "+f(l)+". Combien vaut β_Lasso = max(b − λ/2 ; 0) ?",n:v,t:0.01,e:"max("+f(b)+" − "+f(l/2)+" ; 0) = "+f(v,2)+(v===0?" : le Lasso a mis le coefficient à zéro.":".")};},
+ lassozero(){const b=pick([0.5,1,1.5,2,2.5,3,4,5]);return {q:"Lasso, cas à une variable : b = "+f(b)+". À partir de quelle valeur de λ le coefficient devient-il nul ?",n:2*b,t:0.001,e:"b − λ/2 ≤ 0 dès que λ ≥ 2b = "+f(2*b)+"."};},
+ lassoT(){const b1=pick([2,3,4]),b2=pick([0.5,1,1.5]),t=pick([1,1.5,2,2.5,3]);
+  const proj=(t)=>{const l=(b1+b2-t)/2;if(b2-l>0)return [b1-l,b2-l];return [t,0];};const s=proj(t).map(x=>rd(x,2)),sr=[b1,b2].map(x=>rd(x*t/Math.hypot(b1,b2),2));
+  const fm=v=>"("+f(v[0])+" ; "+f(v[1])+")",right=fm(s),opts=[right,fm(sr),fm([rd(t/2,2),rd(t/2,2)]),fm([b1,b2])].filter((x,i,a)=>a.indexOf(x)===i);
+  while(opts.length<4)opts.push(fm([rd(t,2),rd(b2,2)]),fm([0,t]));
+  return {q:"MCO : β̂ = ("+f(b1)+" ; "+f(b2)+"), variables non corrélées. Solution du Lasso sous la contrainte |β₁| + |β₂| ≤ "+f(t)+" ?",qo:"MCO : β̂ = ("+f(b1)+" ; "+f(b2)+"), variables non corrélées. Donne la solution du Lasso sous la contrainte |β₁| + |β₂| ≤ "+f(t)+" (sous la forme (β₁ ; β₂)).",o:[...new Set(opts)].slice(0,4),e:"C’est le point du losange le plus proche de β̂ : "+right+(s[1]===0?", un coin du losange : β₂ est nul.":".")+" La solution Ridge serait "+fm(sr)+"."};},
+ ridgeT(){const b1=pick([2,3,4]),b2=pick([1,1.5,2]),nb=Math.hypot(b1,b2),t=rd(pick([0.4,0.5,0.6,0.7])*nb,1),v=rd(b1*t/nb,2);
+  return {q:"MCO : β̂ = ("+f(b1)+" ; "+f(b2)+"), variables non corrélées. Ridge sous la contrainte β₁² + β₂² ≤ "+f(t)+"². Combien vaut β₁ (2 décimales) ?",n:v,t:0.01,e:"Le point du cercle le plus proche de β̂ est β̂ × t/‖β̂‖ : "+f(b1)+" × "+f(t)+" / "+f(nb,3)+" ≈ "+f(v,2)+"."};},
+ lgrad(){let xs,ys;do{xs=[1,2,3,4].sort(()=>R()-.5).slice(0,3);ys=xs.map(()=>ri(0,1));}while(ys.every(y=>y===ys[0]));
+  const j=pick([0,1]),v=rd(xs.reduce((s,x,i)=>s+(0.5-ys[i])*(j?x:1),0)/3,3);
+  return {q:"Régression logistique, β = (0 ; 0), donc ŷ = 0,5 partout. Avec ces 3 observations, quelle est la composante "+(j?"β₁ (pente)":"β₀ (constante)")+" du gradient (1/n)·Xᵀ(ŷ − y) (3 décimales) ?",n:v,t:0.003,
+   e:"(1/3) Σ (0,5 − yᵢ)·"+(j?"xᵢ":"1")+" = (1/3)("+xs.map((x,i)=>f(0.5-ys[i])+(j?"×"+x:"")).join(" + ")+") ≈ "+f(v,3)+".",fig:tab(["i","x","y"],xs.map((x,i)=>[i+1,x,ys[i]])),side:"right"};},
+ seuil(){const a=rd(-(R()*1.5),1),c=pick([0.1,0.2,0.25,0.4,0.5]),v=rd((0.5-a)/c,2);return {q:"Régression linéaire sur une cible 0/1 : intercept_ = "+f(a)+", coef_ = "+f(c)+". Quel seuil x* donne ŷ = 0,5 (2 décimales) ?",n:v,t:0.01,e:"x* = (0,5 − ("+f(a)+")) / "+f(c)+" = "+f(v,2)+"."};},
+ logthr(){const a=pick([-3,-2,-1.5,-1,1,1.5,2,3]),b=pick([0.5,1,1.5,2,2.5]),v=rd(-a/b,2);return {q:"Score logistique z = "+f(a)+" + "+f(b)+"x. Pour quelle valeur de x la probabilité vaut-elle exactement 0,5 (2 décimales) ?",n:v,t:0.01,e:"p = 0,5 quand z = 0 : x = −("+f(a)+") / "+f(b)+" = "+f(v,2)+"."};},
+ odds(){const p=pick([0.2,0.25,0.6,0.75,0.8,0.9]),v=rd(p/(1-p),2);return {q:"Si p = "+f(p)+", combien vaut la cote p / (1 − p) (2 décimales) ?",n:v,t:0.01,e:f(p)+" / "+f(1-p,2)+" ≈ "+f(v,2)+"."};},
+ oddsmul(){const b=pick([0.002,0.004,0.005,0.008,0.01,0.015,0.02]),d=pick([50,100,200]),v=rd(Math.exp(b*d),2);return {q:"Régression logistique : le coefficient de worst area vaut "+f(b)+". Par combien la cote est-elle multipliée quand worst area augmente de "+d+" (2 décimales) ?",n:v,t:0.01,e:"e^("+d+" × "+f(b)+") = e^"+f(rd(b*d,3))+" ≈ "+f(v,2)+"."};},
+ kfold(){const k=ri(3,10);return {q:"Validation croisée à K = "+k+" plis : combien de fois entraîne-t-on le modèle ?",n:k,t:0,e:"Chaque pli sert une fois de test : "+k+" entraînements, puis on moyenne les "+k+" scores."};},
+ grid(p){const a=ri(2,6),b=p.two?ri(2,5):1,cv=pick([3,4,5,10]),v=a*b*cv+1;
+  return {q:"GridSearchCV avec "+(p.two?a+" valeurs de C × "+b+" valeurs de γ":a+" valeurs d’un paramètre")+", cv = "+cv+". Combien d’entraînements au total, réentraînement final compris ?",n:v,t:0,e:a*b+" combinaison"+(a*b>1?"s":"")+" × "+cv+" plis = "+a*b*cv+", plus 1 réentraînement sur tout le train = "+v+"."};},
+ ntrain(){const N=pick([1000,2000,5000,10000,20640]),ts=pick([0.2,0.25,0.3]),v=Math.round(N*(1-ts));return {q:"Un jeu de "+N+" observations, train_test_split(test_size = "+f(ts)+"). Combien d’observations dans le jeu d’entraînement ?",n:v,t:0,e:f(Math.round((1-ts)*100))+" % de "+N+" = "+v+"."};},
+ xtx(){const p=ri(3,20);return {q:"Avec p = "+p+" variables plus la colonne d’intercept, quelle est la taille de XᵀX ? (donne le nombre de lignes)",n:p+1,t:0,e:"XᵀX est carrée de taille (p+1) × (p+1) = "+(p+1)+" × "+(p+1)+", quel que soit le nombre d’observations n."};}
+};
+return G;})();
+
 </script>
 <script>
 {
@@ -1502,7 +1604,7 @@ function run(l,mode){
   else qs=shuffle(l.qs);
   if(!qs.length)return menu();
   const lives=mode==="final"?D().fin:mode==="level"?D().lives:0;
-  R={l,mode,diff:S.diff,queue:qs,total:qs.length,ok:0,lives,max:lives,err:0,combo:0,top:0,gain:0,cur:null,done:false,sel:-1,opts:null,phase:"",firstTry:{}};
+  R={l,mode,diff:S.diff,inst:{},bag:{},queue:qs,total:qs.length,ok:0,lives,max:lives,err:0,combo:0,top:0,gain:0,cur:null,done:false,sel:-1,opts:null,phase:"",firstTry:{}};
   show("quiz");setTimeout(ask,240);
 }
 function top(){
@@ -1510,25 +1612,42 @@ function top(){
   return '<div class="qtop" id="qtop"><button class="x" id="quit" aria-label="Quitter">×</button><div class="gauge"><i style="width:'+(R.ok/R.total*100)+'%"></i></div>'+lv+'<span class="cmb" id="cmb">'+(R.combo>=2?"×"+R.combo:"")+'</span></div>';
 }
 function fmtN(v,dec){return (Math.round(v*10**dec)/10**dec).toFixed(dec).replace(".",",").replace(/^-0(,0+)?$/,"0$1");}
+function instQ(q){
+  if(!q.g||typeof GEN==="undefined"||!GEN[q.g])return q;
+  let i=R.inst[q.id];if(!i){try{i=GEN[q.g](q.p||{});}catch(e){return q;}R.inst[q.id]=i;}
+  const o=Object.assign({},q,i);if(!i.qo)delete o.qo;if(i.o){delete o.n;delete o.t;}if(i.n!==undefined)delete o.o;if(i.tf===undefined)delete o.tf;return o;
+}
+function nextPos(id,n){
+  let bag=R.bag[n];if(!bag||!bag.length)bag=R.bag[n]=shuffle([...Array(n).keys()]);
+  S.lp=S.lp||{};const last=S.lp[id];let k=bag.findIndex(x=>x!==last);if(k<0)k=0;const pos=bag.splice(k,1)[0];S.lp[id]=pos;return pos;
+}
+function placeOpts(q){
+  let w=q.o.slice(1);if(q.oh&&bx(q.id)>=2)w=shuffle(q.oh).concat(shuffle(w)).slice(0,q.o.length-1);
+  const list=shuffle(w).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:q.o[0],ok:true});return list;
+}
 function numOpts(q){
   const dec=Math.max((String(q.n).split(".")[1]||"").length,(String(q.t).split(".")[1]||"").length>2?0:0);
   const right=fmtN(q.n,dec),n=q.n,step=dec?10**-dec:1;
-  const cand=n===0?[1,0.5,-1,0.25,2]:[n*2,n/2,n*1.5,-n,n+step*3,n-step*3,n+step*10,n*10];
+  const lv=bx(q.id);
+  const cand=n===0?(lv>=2?[step,-step,2*step,-2*step]:[1,0.5,-1,0.25,2])
+   :lv>=2?[n+step,n-step,n+2*step,n-2*step,n*1.05,n*0.95,n*1.1,n*0.9]
+   :lv===1?[n*1.25,n*0.8,n*1.5,n/1.5,n+step*3,n-step*3]
+   :[n*2,n/2,n*1.5,-n,n+step*3,n-step*3,n+step*10,n*10];
   const seen=new Set([right]),out=[];
   shuffle(cand).forEach(c=>{const s=fmtN(c,dec);if(!seen.has(s)&&out.length<3){seen.add(s);out.push(s);}});
   let k=2;while(out.length<3){const s=fmtN(n+step*k++,dec);if(!seen.has(s)){seen.add(s);out.push(s);}}
-  return shuffle([{t:right,ok:true}].concat(out.map(t=>({t,ok:false}))));
+  const list=shuffle(out).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:right,ok:true});return list;
 }
-function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2?k+1:"ABCD"[k])+'</span><span>'+esc(o.t)+'</span></button>').join("")+'</div>';}
+function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2&&R.cur&&R.cur.tf!==undefined?k+1:"ABCD"[k])+'</span><span>'+esc(o.t)+'</span></button>').join("")+'</div>';}
 function ask(){
   if(!R.queue.length)return end(true);
-  const q=R.queue[0],REFOPT=/\b(de ces|parmi ces|ces deux|ci-dessous|ces (propositions|options|réponses|affirmations))\b/i,free=DIFF[R.diff].free&&!(q.o&&!q.qo&&REFOPT.test(q.q));R.cur=q;R.qtext=free&&q.o&&q.qo?q.qo:q.q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
+  const q=instQ(R.queue[0]),REFOPT=/\b(de ces|parmi ces|ces deux|ci-dessous|ces (propositions|options|réponses|affirmations))\b/i,free=DIFF[R.diff].free&&!(q.o&&!q.qo&&REFOPT.test(q.q));R.cur=q;R.qtext=free&&q.o&&q.qo?q.qo:q.q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
   if(q.tf!==undefined){R.opts=[{t:"Vrai",ok:q.tf},{t:"Faux",ok:!q.tf}];body=optsHTML(" tf");kind="Vrai ou faux";}
   else if(q.n!==undefined&&free){body='<div class="num"><input id="num" inputmode="decimal" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse"></div><div class="hint">Virgule ou point acceptés.</div>';kind="Calcul";}
   else if(q.n!==undefined){R.opts=numOpts(q);body=optsHTML("");kind="Calcul";}
   else if(free){R.phase="write";body='<div class="num"><textarea id="free" rows="3" placeholder="Écris ta réponse avec tes mots" aria-label="Ta réponse"></textarea></div><div class="hint">Écris au moins quelques mots, puis Entrée (ou le bouton) pour révéler la correction. Maj + Entrée pour aller à la ligne.</div>';kind="Question ouverte";}
-  else{R.opts=shuffle(q.o.map((t,k)=>({t,ok:k===0})));body=optsHTML("");kind="QCM";}
-  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button><button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
+  else{R.opts=placeOpts(q);body=optsHTML("");kind="QCM";}
+  $("#v-quiz").innerHTML='<div class="pnl" style="margin-top:0">'+top()+(q.fig?'<div class="qwrap '+(q.side==="left"?"fl":"fr")+'"><div class="qmain">':'')+'<div class="q"><div class="k">'+esc(q.lvl.code+" · "+kind+(q.g?" · nouvelles valeurs":"")+(q.n!==undefined&&R.opts&&bx(q.id)>=1?" · propositions resserrées":"")+" · maîtrise "+bx(q.id)+"/3")+'</div><p class="t">'+linkify(R.qtext,null,new Set())+'</p></div>'+body+(q.fig?'</div><figure class="qfig">'+q.fig+'</figure></div>':'')+'<div id="reveal"></div><div class="fb" id="fb"></div><div class="qf"><button class="btn g" id="wkQ"><span>Voir le cours</span></button><button class="btn y" id="act" disabled><span>'+(R.phase==="write"?"Révéler la correction":"Valider")+'</span></button></div></div>';
   $("#quit").onclick=()=>{R=null;menu();};$("#wkQ").onclick=()=>wiki(secFor(q));bindLinks($("#v-quiz .q"));
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
   const fo=document.querySelector(".opt");if(fo)setTimeout(()=>{if(!document.querySelector(".ov,.wk"))fo.focus({preventScroll:true});},420);

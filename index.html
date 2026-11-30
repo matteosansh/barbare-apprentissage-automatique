@@ -350,7 +350,7 @@ a.wl:focus-visible{outline:2px solid currentColor;outline-offset:2px;text-decora
 .tn{border:3px solid var(--ink);padding:6px 10px;text-align:center;min-width:92px;background:var(--paper)}
 .tn b{display:block;font-size:13px}.tn span{font-weight:800;font-size:14px}
 .tree.two{grid-template-columns:1fr 1fr;align-items:start}.tree.two>div{display:grid;justify-items:center;gap:8px}
-.tl{font-family:Anton;font-weight:400;font-size:18px;text-transform:uppercase;background:var(--acid);color:var(--ink);padding:2px 10px}
+.tlab{font-family:Anton;font-weight:400;font-size:18px;text-transform:uppercase;background:var(--acid);color:var(--ink);padding:2px 10px}
 @media(max-width:760px){.qwrap,.qwrap.fl{grid-template-columns:1fr}.qwrap .qfig,.qwrap.fl .qfig{order:0;transform:none}}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
@@ -1337,7 +1337,7 @@ const G={
    fig:'<div class="tree">'+node("Racine",a1+a2,b1+b2)+'<div class="tk">'+node("Oui",a1,b1)+node("Non",a2,b2)+'</div></div>',side:"right"};},
  split2(){let s;do{const mk=()=>{const a1=ri(1,9),b1=ri(0,6),a2=ri(0,6),b2=ri(1,9);return {a1,b1,a2,b2,g:((a1+b1)*gini(a1,b1)+(a2+b2)*gini(a2,b2))/(a1+b1+a2+b2)};};s=[mk(),mk()];}while(Math.abs(s[0].g-s[1].g)<0.04||s[0].a1+s[0].a2!==s[1].a1+s[1].a2||s[0].b1+s[0].b2!==s[1].b1+s[1].b2);
   const w=s[0].g<s[1].g?0:1,lab=["Question A","Question B"];
-  const fig='<div class="tree two">'+s.map((x,i)=>'<div><b class="tl">'+lab[i]+'</b><div class="tk">'+node("Oui",x.a1,x.b1)+node("Non",x.a2,x.b2)+'</div></div>').join("")+'</div>';
+  const fig='<div class="tree two">'+s.map((x,i)=>'<div><b class="tlab">'+lab[i]+'</b><div class="tk">'+node("Oui",x.a1,x.b1)+node("Non",x.a2,x.b2)+'</div></div>').join("")+'</div>';
   return {q:"Deux questions candidates coupent les mêmes tumeurs (schéma). Laquelle l’arbre choisit-il ?",qo:"Deux questions candidates coupent les mêmes tumeurs (schéma). Laquelle l’arbre choisit-il, A ou B ?",o:[lab[w],lab[1-w]],e:"Gini pondéré : A ≈ "+f(s[0].g,3)+", B ≈ "+f(s[1].g,3)+". On garde le plus petit : "+lab[w]+".",fig,side:"right"};},
  treepred(){const th=pick([2.5,3,3.25,3.5,4]),a1=ri(3,8),b1=ri(0,2),a2=ri(0,2),b2=ri(3,8),x=rd(th+pick([-0.6,-0.3,-0.1,0.1,0.3,0.6]),2),yes=x>=th,cls=yes?(a1>=b1?"Bénigne":"Maligne"):(a2>=b2?"Bénigne":"Maligne");
   return {q:"Arbre de profondeur 1 « Taille ≥ "+f(th)+" cm ? » (schéma). Quelle classe prédit-il pour une tumeur de "+f(x)+" cm ?",o:[cls,cls==="Maligne"?"Bénigne":"Maligne"],e:f(x)+(yes?" ≥ ":" < ")+f(th)+" : on va dans la feuille « "+(yes?"Oui":"Non")+" », dont la classe majoritaire est "+cls.toLowerCase()+".",

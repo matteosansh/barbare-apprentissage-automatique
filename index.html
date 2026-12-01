@@ -443,9 +443,11 @@ body.light .rk1{background:#ece6da}
 .tree .tk{display:flex;gap:14px;position:relative;padding-top:12px;border-top:3px solid var(--ink)}
 .tn{border:3px solid var(--ink);padding:6px 10px;text-align:center;min-width:92px;background:var(--paper)}
 .tn b{display:block;font-size:13px}.tn span{font-weight:800;font-size:14px}
-.tree.two{grid-template-columns:1fr 1fr;align-items:start}.tree.two>div{display:grid;justify-items:center;gap:8px}
+.tree.two{grid-template-columns:1fr;align-items:start;gap:16px}.tree.two>div{display:grid;justify-items:center;gap:8px}.tree .tk .tn{flex:1 1 0;min-width:84px}.tree .tk{max-width:100%}
 .tlab{font-family:Anton;font-weight:400;font-size:18px;text-transform:uppercase;background:var(--acid);color:var(--ink);padding:2px 10px}
 @media(max-width:760px){.qwrap,.qwrap.fl{grid-template-columns:1fr}.qwrap .qfig,.qwrap.fl .qfig{order:0;transform:none}}
+.tn span{white-space:nowrap;letter-spacing:0}
+.tree .tk .tn{min-width:96px}
 @media(max-width:700px){.ch{grid-template-columns:70px minmax(0,1fr);padding:12px 16px}.ch .code{font-size:30px}.mast{grid-column:1/-1;text-align:left}.res{grid-template-columns:1fr}.rk{font-size:160px;max-width:240px;margin:auto}.tf{grid-template-columns:1fr}.logo{font-size:22px}.pill{font-size:12px;padding:3px 9px;min-height:32px}}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}
 body.noanim .press{animation:none!important}
@@ -1481,7 +1483,7 @@ const G={
  split2(){let s;do{const mk=()=>{const a1=ri(1,9),b1=ri(0,6),a2=ri(0,6),b2=ri(1,9);return {a1,b1,a2,b2,g:((a1+b1)*gini(a1,b1)+(a2+b2)*gini(a2,b2))/(a1+b1+a2+b2)};};s=[mk(),mk()];}while(Math.abs(s[0].g-s[1].g)<0.04||s[0].a1+s[0].a2!==s[1].a1+s[1].a2||s[0].b1+s[0].b2!==s[1].b1+s[1].b2);
   const w=s[0].g<s[1].g?0:1,lab=["Question A","Question B"];
   const fig='<div class="tree two">'+s.map((x,i)=>'<div><b class="tlab">'+lab[i]+'</b><div class="tk">'+node("Oui",x.a1,x.b1)+node("Non",x.a2,x.b2)+'</div></div>').join("")+'</div>';
-  return {q:"Deux questions candidates coupent les mêmes tumeurs (schéma). Laquelle l’arbre choisit-il ?",qo:"Deux questions candidates coupent les mêmes tumeurs (schéma). Laquelle l’arbre choisit-il, A ou B ?",o:[lab[w],lab[1-w]],e:"L’arbre garde la question qui donne les fils les plus purs (Gini pondéré le plus bas).\nA ≈ "+f(s[0].g,3)+"\nB ≈ "+f(s[1].g,3)+"\n→ "+lab[w],fig,side:"right"};},
+  return {q:"Deux questions candidates coupent les mêmes tumeurs (schéma). Laquelle l’arbre choisit-il ?",qo:"Deux questions candidates coupent les mêmes tumeurs (schéma). Laquelle l’arbre choisit-il, A ou B ?",o:[lab[w],lab[1-w]],fixo:1,e:"L’arbre garde la question qui donne les fils les plus purs (Gini pondéré le plus bas).\nA ≈ "+f(s[0].g,3)+"\nB ≈ "+f(s[1].g,3)+"\n→ "+lab[w],fig,side:"right"};},
  treepred(){const th=pick([2.5,3,3.25,3.5,4]),a1=ri(3,8),b1=ri(0,2),a2=ri(0,2),b2=ri(3,8),x=rd(th+pick([-0.6,-0.3,-0.1,0.1,0.3,0.6]),2),yes=x>=th,cls=yes?(a1>=b1?"Bénigne":"Maligne"):(a2>=b2?"Bénigne":"Maligne");
   return {q:"Arbre de profondeur 1 « Taille ≥ "+f(th)+" cm ? » (schéma). Quelle classe prédit-il pour une tumeur de "+f(x)+" cm ?",o:[cls,cls==="Maligne"?"Bénigne":"Maligne"],e:f(x)+(yes?" ≥ ":" < ")+f(th)+" → feuille « "+(yes?"Oui":"Non")+" »\nLa feuille prédit sa classe majoritaire : "+cls.toLowerCase()+".",
    fig:'<div class="tree">'+node("Taille ≥ "+f(th)+" ?",a1+a2,b1+b2)+'<div class="tk">'+node("Oui",a1,b1)+node("Non",a2,b2)+'</div></div>',side:"right"};},
@@ -1944,7 +1946,7 @@ function nextPos(id,n){
   let bag=R.bag[n];if(!bag||!bag.length)bag=R.bag[n]=shuffle([...Array(n).keys()]);
   S.lp=S.lp||{};const last=S.lp[id];let k=bag.findIndex(x=>x!==last);if(k<0)k=0;const pos=bag.splice(k,1)[0];S.lp[id]=pos;return pos;
 }
-function placeOpts(q){
+function placeOpts(q){if(q.fixo)return [...q.o].sort().map(t=>({t,ok:t===q.o[0]}));
   let w=q.o.slice(1);if(q.oh&&bx(q.id)>=2)w=shuffle(q.oh).concat(shuffle(w)).slice(0,q.o.length-1);
   const list=shuffle(w).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:q.o[0],ok:true});return list;
 }

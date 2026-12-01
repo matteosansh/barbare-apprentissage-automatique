@@ -369,6 +369,12 @@ body.calcon main{margin-left:max(0px,calc((100vw - 1100px - 340px)/2));margin-ri
 body.light .steps{background:color-mix(in srgb,var(--ink) 7%,var(--paper))}
 .exp .steps,.fb .steps{color:var(--paper)}
 body.light .exp .steps,body.light .fb .steps{color:var(--ink)}
+code.kc{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em;font-weight:600;text-transform:none;letter-spacing:0;background:#14161b;color:#e8e6e3;padding:.12em .42em;border-radius:3px;white-space:pre-wrap;word-break:break-word;border:1px solid #2c2f36}
+pre.code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;background:#14161b;color:#e8e6e3;padding:14px 18px;border-left:4px solid var(--acid);overflow-x:auto;white-space:pre;tab-size:4;border-radius:0 4px 4px 0}
+code.kc i,pre.code i{font-style:normal}
+.hk{color:#ff7ab2}.hs{color:#a5d6a7}.hn{color:#f9c97c}.hc{color:#7d8590;font-style:italic!important}.hf{color:#7cc4ff}.hy{color:#ffd166}.ha{color:#b39dff}.hp{color:#ffab70}.ho{color:#ff9e9e}
+.opt code.kc{font-size:1em;padding:.2em .5em}
+.steps code.kc{background:transparent;border:0;padding:0}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,220px) auto auto;gap:12px;align-items:center;background:var(--ink2);border-left:6px solid var(--acid);padding:14px 18px;margin:8px 0 14px}
 .join b{display:block;font-family:Anton;font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.1}
 .join>div span{font-size:14px;color:var(--mute)}
@@ -505,9 +511,9 @@ lesson:[
 ["Le piège de la multicolinéarité","Le terme (j, k) de XᵀX vaut Σᵢ xᵢⱼ xᵢₖ : il mesure le lien entre les colonnes j et k. AveRooms et AveBedrms sont très corrélées : selon la graine, leurs coefficients changent beaucoup (l'un monte, l'autre compense), alors que la RMSE ne bouge presque pas."],
 ["Descente de gradient","∇J(β) = 2Xᵀ(Xβ − y), mise à jour β ← β − η∇J. Sur des données non normalisées, η = 0,01 peut faire diverger : on normalise ou on baisse η. La courbe J en fonction des itérations décroît puis forme un plateau. Avec la MAE, le gradient fait intervenir le signe de l'erreur : il est borné, donc plus robuste aux valeurs aberrantes."]],
 qs:[
-{g:"ntrain",p:{},q:"California Housing compte 20 640 observations. Avec test_size = 0,2, combien d'observations dans le jeu d'entraînement ?",n:16512,t:0,e:"80 % de 20 640 = 16 512."},
-{q:"X_train_raw a la forme (16512, 8). Quelle forme a X_train après l'ajout de la colonne de 1 ?",o:["(16512, 9)","(16513, 8)","(9, 16512)","(16512, 8)"],e:"La colonne de 1 ajoute une colonne : 8 + 1 = 9. Le nombre de lignes (observations) ne change pas."},
-{q:"Quelle ligne NumPy calcule β̂ ?",o:["np.linalg.inv(X.T @ X) @ X.T @ y","np.linalg.inv(X @ X.T) @ X @ y","X.T @ X @ np.linalg.inv(y)","np.linalg.inv(X) @ y"],e:"On traduit β = (XᵀX)⁻¹Xᵀy mot à mot : .T = transposée, @ = produit, np.linalg.inv = inverse."},
+{g:"ntrain",p:{},q:"California Housing compte 20 640 observations. Avec `test_size=0.2`, combien d'observations dans le jeu d'entraînement ?",n:16512,t:0,e:"80 % de 20 640 = 16 512."},
+{q:"`X_train_raw` a la forme `(16512, 8)`. Quelle forme a `X_train` après l'ajout de la colonne de 1 ?",o:["`(16512, 9)`","`(16513, 8)`","`(9, 16512)`","`(16512, 8)`"],e:"La colonne de 1 ajoute une colonne : 8 + 1 = 9. Le nombre de lignes (observations) ne change pas."},
+{q:"Quelle ligne NumPy calcule β̂ ?",o:["`np.linalg.inv(X.T @ X) @ X.T @ y`","`np.linalg.inv(X @ X.T) @ X @ y`","`X.T @ X @ np.linalg.inv(y)`","`np.linalg.inv(X) @ y`"],e:"On traduit β = (XᵀX)⁻¹Xᵀy mot à mot : `.T` = transposée, `@` = produit matriciel, `np.linalg.inv` = inverse."},
 {ek:"matx",q:"La matrice de design X a n lignes (observations) et p + 1 colonnes (variables + colonne de 1). Pourquoi la taille de XᵀX ne dépend-elle pas de n ?",o:["Elle vaut (p+1) × (p+1) : la somme sur les n observations est faite dans le produit","Parce que n est toujours petit","Parce que NumPy la compresse","Elle dépend de n, en fait"],e:"Xᵀ est (p+1) × n et X est n × (p+1) :\n(p+1) × n · n × (p+1) → (p+1) × (p+1).\nLes n disparaissent dans la somme."},
 {ek:"matx",q:"La matrice de design X a une ligne par observation i et une colonne par variable. Que représente le coefficient (j, k) de XᵀX ?",o:["Σᵢ xᵢⱼ xᵢₖ : le produit scalaire des colonnes j et k","La corrélation entre y et la variable j","Le coefficient βⱼ","L'erreur sur l'observation j"],e:"Ligne j de Xᵀ = colonne j de X. Produit ligne × colonne = Σᵢ xᵢⱼ xᵢₖ : le produit scalaire des colonnes j et k."},
 {g:"err",p:{ask:"rmse"},q:"Erreurs sur 4 points de test : 1, −1, 2, 0. Calcule la RMSE (2 décimales).",n:1.22,t:0.01,e:"Carrés : 1 + 1 + 4 + 0 = 6 ; moyenne 1,5 ; √1,5 ≈ 1,22."},
@@ -573,18 +579,18 @@ lesson:[
 qs:[
 {ek:"linlog",q:"On classe des tumeurs (bénigne = 0, maligne = 1) selon leur taille x avec une régression linéaire et le seuil ŷ = 0,5. On ajoute 5 tumeurs malignes de taille énorme, bien plus grandes que les autres. Que se passe-t-il ?",o:["La droite s'aplatit, le seuil x* augmente : des tumeurs malignes moyennes sont ratées","Rien ne change","Le seuil diminue et tout est mieux classé","Elle devient une sigmoïde"],e:"Les tumeurs énormes ont y = 1 mais une droite prédit ŷ ≫ 1 → les moindres carrés aplatissent la droite → le seuil recule."},
 {ek:"linlog",q:"On classe des tumeurs (bénigne = 0, maligne = 1) selon leur taille avec une régression logistique. On ajoute des tumeurs malignes de taille énorme, déjà loin de la frontière. Pourquoi le modèle bouge-t-il à peine ?",o:["Pour les tumeurs énormes p̂ ≈ 1, donc la perte −ln p̂ ≈ 0","Elle les supprime automatiquement","Elle utilise la MSE","Elle n'a pas d'intercept"],e:"Les tumeurs énormes ont déjà p̂ ≈ 1 → perte −ln 1 ≈ 0 → elles ne tirent presque pas sur le modèle."},
-{g:"seuil",p:{},q:"Régression linéaire : intercept_ = −0,4 et coef_ = 0,2. Calcule le seuil x* tel que ŷ = 0,5.",n:4.5,t:0.001,e:"x* = (0,5 − (−0,4)) / 0,2 = 0,9 / 0,2 = 4,5 cm."},
+{g:"seuil",p:{},q:"Régression linéaire : `intercept_ = -0.4` et `coef_ = 0.2`. Calcule le seuil x* tel que ŷ = 0,5.",n:4.5,t:0.001,e:"x* = (0,5 − (−0,4)) / 0,2 = 0,9 / 0,2 = 4,5 cm."},
 {q:"Dans un jeu de données de diagnostic de tumeurs, pourquoi code-t-on « maligne » comme la classe 1 (positive) ?",o:["Pour que la classe positive soit celle qu'on veut détecter","Parce que scikit-learn l'exige","Pour équilibrer les classes","Pour standardiser la cible"],e:"Précision et rappel se calculent sur la classe 1 → on y met ce qu'on veut détecter : les tumeurs malignes."},
-{q:"Dans scikit-learn, confusion_matrix(y_test, y_pred) renvoie…",o:["[[VN, FP], [FN, VP]]","[[VP, FN], [FP, VN]]","[[VP, FP], [FN, VN]]","[[VN, FN], [FP, VP]]"],e:"Lignes = vérité (0 puis 1), colonnes = prédiction (0 puis 1) :\n[[VN, FP],\n [FN, VP]]"},
+{q:"Dans scikit-learn, `confusion_matrix(y_test, y_pred)` renvoie…",o:["`[[VN, FP], [FN, VP]]`","`[[VP, FN], [FP, VN]]`","`[[VP, FP], [FN, VN]]`","`[[VN, FN], [FP, VP]]`"],e:"Lignes = vérité (0 puis 1), colonnes = prédiction (0 puis 1) :\n`[[VN, FP],`\n` [FN, VP]]`"},
 {q:"Pour un outil de dépistage du cancer, quelle mesure privilégier ?",o:["Le rappel","La précision","L'accuracy","Le nombre de vrais négatifs"],e:"Rater un cancer (FN) est bien plus grave qu'une fausse alerte → on maximise le rappel = VP / (VP + FN)."},
 {ek:"thresh",q:"Un classifieur logistique détecte les tumeurs malignes (classe 1). On baisse son seuil de décision de 0,5 à 0,2. Que se passe-t-il ?",o:["Le rappel augmente, la précision baisse","Le rappel baisse, la précision augmente","Les deux augmentent","Rien ne change"],e:"Seuil plus bas → on déclare « malin » plus souvent → moins de cancers ratés (rappel ↑) mais plus de fausses alertes (précision ↓)."},
 {g:"oddsmul",p:{},q:"Le coefficient de worst area vaut 0,01. Par combien la cote est-elle multipliée quand worst area augmente de 100 ? (2 décimales)",n:2.72,t:0.01,e:"e^(100 × 0,01) = e¹ ≈ 2,72."},
 {q:"Pourquoi standardiser avant Ridge ou Lasso ?",o:["La pénalité porte sur la taille des coefficients, qui dépend de l'échelle des variables","Pour accélérer l'affichage","Pour rendre la cible binaire","Ce n'est pas nécessaire"],e:"La pénalité porte sur |β|. Une variable en grandes unités a un petit β → presque pas pénalisée. Standardiser = même règle pour tous."},
 {ek:"corr",q:"En MCO, deux variables très corrélées (nombre moyen de pièces et nombre moyen de chambres) reçoivent des coefficients de signes opposés. Pourquoi ?",o:["Elles sont très corrélées : l'une compense l'autre","Les logements avec plus de chambres valent moins","C'est une erreur de calcul","Le Lasso les a modifiés"],e:"Les deux variables se ressemblent → le modèle met + sur l'une et − sur l'autre : les effets s'annulent presque."},
-{q:"Sur des données standardisées où Ridge(alpha = 1) donne de bons coefficients, on essaie Lasso(alpha = 1) de scikit-learn. Que se passe-t-il ?",o:["Tous les coefficients sont nuls : l'erreur est divisée par 2n, α = 1 est énorme","Rien de particulier","Les coefficients explosent","On retrouve exactement Ridge(alpha = 1)"],e:"scikit-learn divise l'erreur du Lasso par 2n, pas celle de Ridge → à α égal, la pénalité Lasso pèse bien plus → tout tombe à 0."},
+{q:"Sur des données standardisées où `Ridge(alpha=1)` donne de bons coefficients, on essaie `Lasso(alpha=1)` de scikit-learn. Que se passe-t-il ?",o:["Tous les coefficients sont nuls : l'erreur est divisée par 2n, α = 1 est énorme","Rien de particulier","Les coefficients explosent","On retrouve exactement `Ridge(alpha=1)`"],e:"scikit-learn divise l'erreur du Lasso par 2n, pas celle de Ridge → à α égal, la pénalité Lasso pèse bien plus → tout tombe à 0."},
 {q:"On prédit le prix des logements d'un quartier avec un Lasso, à partir du revenu médian, du nombre moyen de pièces, de la population et de la latitude. Le revenu médian est de loin le meilleur prédicteur. Quand α augmente, quelle variable reste en dernier ?",o:["Le revenu médian","Le nombre moyen de pièces","La population","La latitude"],e:"Plus α monte, plus le Lasso supprime de variables : il garde jusqu'au bout celle qui réduit le plus l'erreur."},
-{q:"Comment choisir α correctement ?",o:["Par validation croisée sur le train (RidgeCV, LassoCV)","En regardant l'erreur sur le test","En prenant toujours α = 1","Au hasard"],e:"Le test doit rester neuf pour la note finale ; choisir α dessus le rendrait trop optimiste → validation croisée sur le train."},
-{q:"Dans LogisticRegression, C = 1/λ. Pour régulariser plus fort, on…",o:["Diminue C","Augmente C","Met C = λ","Supprime C"],e:"C = 1/λ → C petit ⇔ λ grand ⇔ pénalité forte."}]},
+{q:"Comment choisir α correctement ?",o:["Par validation croisée sur le train (`RidgeCV`, `LassoCV`)","En regardant l'erreur sur le test","En prenant toujours α = 1","Au hasard"],e:"Le test doit rester neuf pour la note finale ; choisir α dessus le rendrait trop optimiste → validation croisée sur le train."},
+{q:"Dans `LogisticRegression`, `C = 1/λ`. Pour régulariser plus fort, on…",o:["Diminue `C`","Augmente `C`","Met `C = λ`","Supprime `C`"],e:"`C = 1/λ` → `C` petit ⇔ λ grand ⇔ pénalité forte."}]},
 
 {id:"cm4",code:"CM4",name:"Évaluation et KNN",alt:"Rempart des métriques",boss:0,
 lesson:[
@@ -609,7 +615,7 @@ qs:[
 {ek:"kcompare",q:"Pourquoi l'accuracy d'entraînement vaut-elle 1 avec k = 1 ?",o:["Chaque point d'entraînement est son propre plus proche voisin","Parce que k = 1 est optimal","Parce que les données sont standardisées","C'est une coïncidence"],e:"Avec k = 1, le voisin le plus proche d'un point d'entraînement est lui-même → il se prédit toujours juste."},
 {ek:"scale",q:"KNN sur deux variables non standardisées : une aire qui vaut environ 1 000 et une texture qui vaut environ 20. Que se passe-t-il ?",o:["La distance ne dépend presque que de l'aire","Les deux variables comptent pareil","KNN refuse de s'entraîner","La frontière devient circulaire"],e:"Distance = √(Δaire² + Δtexture²) : Δaire ≈ 100, Δtexture ≈ 5 → 100² écrase 5²."},
 {q:"KNN est dit « paresseux ». Conséquence ?",o:["Rapide à entraîner, lent à prédire sur de gros jeux de données","Lent à entraîner, rapide à prédire","Il n'a besoin d'aucune donnée","Il ne peut pas prédire de probabilités"],e:"Il n'apprend rien : il garde les données. Prédire = calculer la distance à tous les points → lent."},
-{ek:"knn",q:"Avec k = 5, quelles probabilités predict_proba peut-il renvoyer ?",o:["0 ; 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1","N'importe quel réel entre 0 et 1","Seulement 0 et 1","0 ; 0,5 ; 1"],e:"Probabilité = nombre de voisins de la classe / 5 → 0/5, 1/5, …, 5/5."},
+{ek:"knn",q:"Avec k = 5, quelles probabilités `predict_proba` peut-il renvoyer ?",o:["0 ; 0,2 ; 0,4 ; 0,6 ; 0,8 ; 1","N'importe quel réel entre 0 et 1","Seulement 0 et 1","0 ; 0,5 ; 1"],e:"Probabilité = nombre de voisins de la classe / 5 → 0/5, 1/5, …, 5/5."},
 {q:"Le k de K-Means et le k de KNN…",o:["N'ont pas le même rôle : nombre de groupes contre nombre de voisins","Sont la même chose","Désignent tous deux le nombre de classes","Désignent tous deux le nombre de plis"],e:"K-Means : k = nombre de groupes à former (sans étiquettes). KNN : k = nombre de voisins qui votent (avec étiquettes)."},
 {q:"Que fait le fléau de la dimension sur KNN ?",o:["Les distances deviennent toutes à peu près égales : le plus proche voisin n'est plus vraiment proche","Il accélère KNN","Il rend la standardisation inutile","Il diminue le nombre de voisins"],e:"En très grande dimension, tous les points sont presque à la même distance → « le plus proche » ne veut plus rien dire."}]},
 
@@ -630,8 +636,8 @@ qs:[
 {ek:"cmargin",q:"On augmente fortement C. Effet ?",o:["Marge plus étroite, moins de vecteurs de support, risque de sur-apprentissage","Marge plus large","Plus de vecteurs de support","Aucun effet"],e:"C grand → chaque erreur coûte très cher → le SVM réduit la marge pour bien classer tout le train → risque de sur-apprentissage."},
 {ek:"gamma",q:"Noyau RBF avec γ très grand. Que voit-on ?",o:["Frontière très irrégulière autour des points : sur-apprentissage","Frontière presque droite","Sous-apprentissage","Aucun vecteur de support"],e:"γ grand → chaque point n'influence qu'une toute petite zone → la frontière fait une bulle autour de chaque point."},
 {ek:"kernel",q:"Quel est l'intérêt de l'astuce du noyau ?",o:["Calculer le produit scalaire dans un espace transformé sans construire les nouvelles variables","Accélérer KNN","Supprimer les vecteurs de support","Obtenir des probabilités"],e:"Le SVM n'a besoin que de produits scalaires ; K(x, x') les donne directement dans le grand espace, sans jamais le construire."},
-{q:"Comment obtenir un score pour tracer la courbe ROC d'un SVC ?",o:["decision_function","predict","n_support_","fit_transform"],e:"decision_function donne le score f(x) ; faire varier le seuil sur ce score suffit pour tracer la courbe ROC."},
-{g:"grid",p:{two:1},q:"GridSearchCV : C ∈ {0,1 ; 1 ; 10 ; 100}, γ ∈ {0,001 ; 0,01 ; 0,1 ; 1}, cv = 5. Combien d'entraînements au total, réentraînement final compris ?",n:81,t:0,e:"16 combinaisons × 5 plis = 80, plus 1 réentraînement sur tout le train = 81."},
+{q:"Comment obtenir un score pour tracer la courbe ROC d'un `SVC` ?",o:["`decision_function`","`predict`","`n_support_`","`fit_transform`"],e:"`decision_function` donne le score f(x) ; faire varier le seuil sur ce score suffit pour tracer la courbe ROC."},
+{g:"grid",p:{two:1},q:"`GridSearchCV` : C ∈ {0,1 ; 1 ; 10 ; 100}, γ ∈ {0,001 ; 0,01 ; 0,1 ; 1}, `cv=5`. Combien d'entraînements au total, réentraînement final compris ?",n:81,t:0,e:"16 combinaisons × 5 plis = 80, plus 1 réentraînement sur tout le train = 81."},
 {q:"Pourquoi la distance K(x, x') = ‖x − x'‖ n'est-elle pas un noyau valide ?",o:["Sa matrice n'est pas semi-définie positive (valeur propre −1)","Elle n'est pas symétrique","Elle est toujours nulle","Elle est trop lente"],e:"Deux points à distance 1 : matrice [[0, 1], [1, 0]], valeurs propres 1 et −1. Un noyau valide n'a aucune valeur propre négative."},
 {q:"Comment le SVM code-t-il les deux classes ?",o:["−1 et +1","0 et 1","1 et 2","Bénin et malin"],e:"Avec y = ±1, « bien classé » s'écrit simplement y·f(x) > 0, quelle que soit la classe."},
 {tf:false,q:"Vrai ou faux : le SVM, comme les arbres, n'a pas besoin de standardisation.",e:"Faux : le SVM mesure des distances, et une variable en grandes unités les dominerait (comme KNN)."}]},
@@ -645,13 +651,13 @@ lesson:[
 ["Qui régularise quoi ?","Logistique : C (diminuer C). KNN : k (augmenter k). SVM : C et γ (diminuer). Pour le dépistage, la régression logistique est un bon choix : performante, interprétable, vraies probabilités pour régler le seuil."]],
 qs:[
 {fk:"scaleq",ek:"scale",q:"KNN sans standardisation, avec la texture (~20) en abscisse et l'aire (~1 000) en ordonnée. Quelle forme a la frontière de décision ?",o:["Presque horizontale : seule l'aire compte","Circulaire","Diagonale parfaite","Verticale : seule la texture compte"],e:"L'aire varie de ~1 000, la texture de ~20 → la distance ne voit que l'aire → la frontière ne coupe que l'aire → horizontale."},
-{q:"Pourquoi la standardisation dans le Pipeline vaut-elle mieux qu'une standardisation globale avant le split ?",o:["Elle est apprise sur le train seulement, y compris dans chaque pli : pas de fuite","Elle est plus rapide","Elle donne toujours une meilleure accuracy","Elle évite de choisir k"],e:"Dans un Pipeline, moyenne et écart-type sont recalculés sur le train de chaque pli → le test n'influence jamais la préparation."},
+{q:"Pourquoi la standardisation dans le `Pipeline` vaut-elle mieux qu'une standardisation globale avant le split ?",o:["Elle est apprise sur le train seulement, y compris dans chaque pli : pas de fuite","Elle est plus rapide","Elle donne toujours une meilleure accuracy","Elle évite de choisir k"],e:"Dans un `Pipeline`, moyenne et écart-type sont recalculés sur le train de chaque pli → le test n'influence jamais la préparation."},
 {ek:"kcompare",q:"KNN avec k = 100 sur un jeu d'environ 400 points d'entraînement : frontière très lisse, erreurs élevées en train comme en test. Diagnostic ?",o:["Sous-apprentissage (biais)","Sur-apprentissage (variance)","Fuite d'information","Modèle parfait"],e:"100 voisins sur 400 → chaque vote couvre un quart des données → frontière trop lisse → erreurs en train et en test = biais."},
 {fk:"moonsq",ek:"moons",q:"Deux classes en forme de croissants imbriqués (non séparables par une droite). Que donne un SVM à noyau linéaire ?",o:["Une droite, inadaptée à la forme en croissants","Une frontière parfaite","Une frontière en îlots","Aucune frontière"],e:"Noyau linéaire → frontière droite. Une droite ne peut pas suivre deux croissants imbriqués."},
 {ek:"cmargin",q:"SVM à noyau RBF avec γ = 1 : on passe C de 0,1 à 100. Le nombre de vecteurs de support…",o:["Diminue","Augmente","Ne change pas","Devient nul"],e:"C grand → marge plus étroite → moins de points dedans ou du mauvais côté → moins de vecteurs de support."},
 {ek:"gamma",q:"SVM à noyau RBF avec C = 1 et γ = 100 (très grand). Qu'observe-t-on ?",o:["Accuracy d'entraînement très haute, test nettement plus bas : sur-apprentissage","Les deux accuracies basses","Les deux accuracies égales et hautes","Une frontière droite"],e:"γ énorme → une bulle autour de chaque point d'entraînement → presque parfait en train, mauvais sur de nouveaux points."},
-{g:"grid",p:{},q:"GridSearchCV pour la logistique : 5 valeurs de C, cv = 5. Combien d'entraînements, réentraînement final compris ?",n:26,t:0,e:"5 × 5 = 25, plus 1 = 26."},
-{q:"Pour calculer l'AUC du SVM, que donner à roc_auc_score ?",o:["decision_function(Xa_test)","predict(Xa_test)","predict_proba(Xa_test)[:, 1] sans autre option","n_support_"],e:"roc_auc_score veut un score continu ; sans probability = True, SVC le fournit via decision_function."},
+{g:"grid",p:{},q:"`GridSearchCV` pour la logistique : 5 valeurs de `C`, `cv=5`. Combien d'entraînements, réentraînement final compris ?",n:26,t:0,e:"5 × 5 = 25, plus 1 = 26."},
+{q:"Pour calculer l'AUC du SVM, que donner à `roc_auc_score` ?",o:["`decision_function(Xa_test)`","`predict(Xa_test)`","`predict_proba(Xa_test)[:, 1]` sans autre option","`n_support_`"],e:"`roc_auc_score` veut un score continu ; sans `probability=True`, `SVC` le fournit via `decision_function`."},
 {q:"Pour réduire le sur-apprentissage de KNN, on…",o:["Augmente k","Diminue k","Retire la standardisation","Augmente C"],e:"Plus de voisins votent → les points isolés pèsent moins → la frontière se lisse."},
 {q:"Pour réduire le sur-apprentissage d'un SVM RBF, on…",o:["Diminue C et/ou γ","Augmente C et γ","Augmente uniquement γ","Retire le noyau"],e:"C plus petit → marge plus large ; γ plus petit → chaque point influence une zone plus large → frontière plus lisse."},
 {ek:"roc",q:"Une régression logistique, un KNN et un SVM RBF obtiennent des AUC de test très proches (≈ 0,99). Que conclure ?",o:["Un modèle plus complexe n'apporte pas grand-chose : on peut préférer le plus simple et interprétable","Il faut forcément le SVM","Les données sont fausses","Il faut changer de métrique"],e:"Même AUC → le modèle simple suffit ; la logistique est en plus interprétable et donne de vraies probabilités."}]},
@@ -691,13 +697,13 @@ qs:[
 {q:"Pourquoi faire une coupure dont les deux feuilles prédisent « bénin » ?",o:["Les feuilles sont plus pures (Gini plus bas) : l'arbre isole une zone presque sans malins","C'est une erreur de l'algorithme","Pour équilibrer l'arbre","Pour atteindre la profondeur maximale"],e:"Prédire la même classe à gauche et à droite n'empêche pas de rendre une feuille plus pure → Gini pondéré plus bas."},
 {ek:"rects",q:"On standardise les variables avant d'entraîner un arbre de décision. L'accuracy de test…",o:["Ne change pas","Augmente beaucoup","Baisse beaucoup","Devient 1"],e:"L'arbre compare chaque variable à un seuil : standardiser déplace juste le seuil, les mêmes points sont séparés."},
 {ek:"depth",q:"On augmente max_depth d'un arbre de décision : au-delà d'une certaine profondeur, les résultats ne changent plus. Pourquoi ?",o:["Toutes les feuilles sont déjà pures : l'arbre ne peut plus couper","scikit-learn bloque la profondeur","Le jeu de test est trop petit","Le Gini devient négatif"],e:"Toutes les feuilles sont déjà pures → plus rien à couper → l'arbre ne grandit plus."},
-{q:"Rôle de min_samples_leaf ?",o:["Imposer un nombre minimal d'échantillons par feuille","Fixer la profondeur","Choisir le critère de Gini","Fixer le nombre d'arbres"],e:"Une feuille doit garder au moins N points → plus de feuille pour un point isolé → moins de sur-apprentissage."},
-{g:"grid",p:{two:1},q:"GridSearchCV : 6 valeurs de max_depth × 4 de min_samples_leaf, cv = 5. Combien d'entraînements, réentraînement final compris ?",n:121,t:0,e:"24 combinaisons × 5 = 120, plus 1 = 121."},
+{q:"Rôle de `min_samples_leaf` ?",o:["Imposer un nombre minimal d'échantillons par feuille","Fixer la profondeur","Choisir le critère de Gini","Fixer le nombre d'arbres"],e:"Une feuille doit garder au moins N points → plus de feuille pour un point isolé → moins de sur-apprentissage."},
+{g:"grid",p:{two:1},q:"`GridSearchCV` : 6 valeurs de `max_depth` × 4 de `min_samples_leaf`, `cv=5`. Combien d'entraînements, réentraînement final compris ?",n:121,t:0,e:"24 combinaisons × 5 = 120, plus 1 = 121."},
 {q:"En changeant random_state (donc le découpage train/test), la variable choisie à la racine d'un arbre de décision change. Quel problème cela révèle-t-il ?",o:["L'interprétation d'un arbre seul est fragile","Le modèle est faux","Il faut standardiser","Il faut augmenter la profondeur"],e:"Un léger changement de données change la première coupure, donc tout l'arbre → on ne peut pas trop l'interpréter."},
 {ek:"forest",q:"Pourquoi une forêt aléatoire est-elle moins instable ?",o:["Elle fait voter de nombreux arbres entraînés sur des échantillons et variables tirés au hasard","Elle utilise un seul arbre très profond","Elle standardise les données","Elle corrige les erreurs arbre après arbre"],e:"Chaque arbre voit un tirage différent ; leurs erreurs sont différentes et se compensent au vote."},
 {q:"Quels modèles n'ont pas besoin de standardisation ?",o:["Arbre, forêt aléatoire et boosting","KNN et SVM","Régression logistique uniquement","Tous les modèles"],e:"Ils posent des questions « variable ≥ seuil ? », jamais de distance → l'échelle n'a aucun effet."},
 {q:"En validation croisée, les AUC moyennes diffèrent de 0,005 avec des écarts-types de 0,02. Conclusion ?",o:["Les écarts ne sont pas significatifs","Le premier modèle est nettement meilleur","Il faut choisir sur le test","Les modèles sont tous mauvais"],e:"0,005 d'écart alors que les scores varient de ±0,02 d'un pli à l'autre → la différence est dans le bruit."},
-{ek:"depth",q:"Quel paramètre contrôle le sur-apprentissage d'un arbre ?",o:["max_depth (et min_samples_leaf)","k","C","γ"],e:"Limiter la profondeur ou la taille des feuilles empêche l'arbre de découper jusqu'aux points isolés."}]}
+{ek:"depth",q:"Quel paramètre contrôle le sur-apprentissage d'un arbre ?",o:["`max_depth` (et `min_samples_leaf`)","k","C","γ"],e:"Limiter la profondeur ou la taille des feuilles empêche l'arbre de découper jusqu'aux points isolés."}]}
 ];
 
 const EXTRA={
@@ -709,7 +715,7 @@ cm2:[
 {q:"Complexité totale de la résolution MCO ?",o:["O(np² + p³)","O(n)","O(p)","O(n³)"],e:"Former XᵀX : n lignes × p² produits → O(np²).\nL'inverser (p × p) → O(p³)."},
 {q:"À quoi sert le Momentum ?",o:["Ajouter une inertie qui amortit les oscillations dans les ravins","Diviser le gradient par sa norme","Mettre des coefficients à zéro","Rendre XᵀX inversible"],e:"Chaque pas garde une part du pas précédent : les zigzags s'annulent, la direction constante s'accumule."}],
 td1:[
-{q:"Quelle fonction NumPy inverse une matrice carrée ?",o:["np.linalg.inv()","np.inverse()","np.dot()","np.hstack()"],e:"linalg = algèbre linéaire, inv = inverse. np.dot / @ multiplient, np.hstack colle des colonnes."},
+{q:"Quelle fonction NumPy inverse une matrice carrée ?",o:["`np.linalg.inv()`","`np.inverse()`","`np.dot()`","`np.hstack()`"],e:"`linalg` = algèbre linéaire, `inv` = inverse. `np.dot` et `@` multiplient, `np.hstack` colle des colonnes."},
 {g:"xtxjk",p:{},q:"Matrice de design X à 4 lignes, colonnes 1, x₁, x₂ : x₁ = (1, 2, 3, 4), x₂ = (2, 1, 2, 1). Coefficient de XᵀX ligne x₁, colonne x₂ ?",n:14,t:0,e:"Σᵢ xᵢ₁ xᵢ₂ = 2 + 2 + 6 + 4 = 14."}],
 cm3:[
 {ek:"bce",q:"Quelle est la perte d'entropie croisée d'une observation ?",o:["−[y ln ŷ + (1 − y) ln(1 − ŷ)]","(y − ŷ)²","max(0, 1 − yŷ)","|y − ŷ|"],e:"Si y = 1 il reste −ln ŷ ; si y = 0 il reste −ln(1 − ŷ) → on pénalise une faible probabilité donnée à la bonne classe."},
@@ -717,25 +723,25 @@ cm3:[
 td2:[
 {g:"ridgeT",p:{},q:"Ridge sous contrainte, t = 3 : β₁ = 3t/√10. Valeur ? (2 décimales)",n:2.85,t:0.01,e:"Le point du cercle de rayon 3 le plus proche de (3 ; 1) est (3 ; 1) × 3/√10 ≈ (2,85 ; 0,95). Aucun coefficient nul."}],
 tp1:[
-{q:"Quelle pénalité LogisticRegression de scikit-learn applique-t-elle par défaut ?",o:["L2, réglée par C","Aucune","L1","Elastic-Net"],e:"Par défaut penalty = 'l2' et C = 1 : une pénalité Ridge modérée."}],
+{q:"Quelle pénalité `LogisticRegression` de scikit-learn applique-t-elle par défaut ?",o:["L2, réglée par `C`","Aucune","L1","Elastic-Net"],e:"Par défaut `penalty='l2'` et `C=1` : une pénalité Ridge modérée."}],
 cm4:[
 {ek:"confusion",q:"Le taux de faux positifs de la courbe ROC vaut…",o:["FP / (FP + VN)","FP / (FP + VP)","VP / (VP + FN)","FN / (FN + VP)"],e:"TFP = part des vrais négatifs déclarés positifs = FP / (tous les négatifs) = FP / (FP + VN)."},
-{q:"Que fait class_weight = 'balanced' ?",o:["Donne plus de poids aux erreurs sur la classe rare","Rééquilibre en supprimant des données","Change le seuil à 0,5","Standardise les variables"],e:"Chaque erreur sur la classe rare compte plus → le modèle ne peut plus l'ignorer pour gagner en accuracy."},
+{q:"Que fait `class_weight='balanced'` ?",o:["Donne plus de poids aux erreurs sur la classe rare","Rééquilibre en supprimant des données","Change le seuil à 0,5","Standardise les variables"],e:"Chaque erreur sur la classe rare compte plus → le modèle ne peut plus l'ignorer pour gagner en accuracy."},
 {ek:"thresh",q:"Sur quel jeu ajuste-t-on le seuil de décision ?",o:["Le jeu de validation","Le jeu de test","Peu importe","Le jeu de test, puis on recommence"],e:"Le seuil est un réglage → on le choisit sur la validation, comme les hyperparamètres. Le test reste pour la note finale."},
-{q:"À quoi sert stratify = y dans train_test_split ?",o:["Garder les mêmes proportions de classes dans train et test","Mélanger les colonnes","Standardiser y","Supprimer les doublons"],e:"Sans stratify, un découpage au hasard peut mettre trop peu de cas rares dans le test → mesure faussée."}],
+{q:"À quoi sert `stratify=y` dans `train_test_split` ?",o:["Garder les mêmes proportions de classes dans train et test","Mélanger les colonnes","Standardiser y","Supprimer les doublons"],e:"Sans `stratify`, un découpage au hasard peut mettre trop peu de cas rares dans le test → mesure faussée."}],
 cm5:[
 {q:"Formule du noyau RBF ?",o:["exp(−γ‖x − x'‖²)","(x·x' + 1)^d","x·x'","‖x − x'‖"],e:"K = exp(−γ × distance²) : vaut 1 si les points sont confondus, tend vers 0 quand ils s'éloignent."},
-{q:"Dans make_pipeline(StandardScaler(), SVC()), comment nommer C dans la grille de GridSearchCV ?",o:["svc__C","SVC.C","svc_C","C"],e:"Dans un pipeline : nom de l'étape en minuscules + __ + paramètre → svc + __ + C."},
+{q:"Dans `make_pipeline(StandardScaler(), SVC())`, comment nommer `C` dans la grille de `GridSearchCV` ?",o:["`svc__C`","`SVC.C`","`svc_C`","`C`"],e:"Dans un pipeline : nom de l'étape en minuscules + `__` + paramètre → `svc` + `__` + `C`."},
 {ek:"hinge",q:"Que minimise le SVM à marge souple ?",o:["½‖w‖² + C Σ max(0, 1 − yᵢ f(xᵢ))","Σ (yᵢ − f(xᵢ))²","−Σ yᵢ ln ŷᵢ","‖w‖₁"],e:"½‖w‖² petit = marge large ; C × somme des hinge = pénalité des erreurs. On équilibre les deux."}],
 tp2:[
-{q:"Dans un pipeline, que fait le StandardScaler au moment de predict ?",o:["transform avec la moyenne et l'écart-type du train","fit_transform sur les nouvelles données","Rien","fit seulement"],e:"Au predict, on réutilise la moyenne et l'écart-type appris sur le train : transform, jamais fit."}],
+{q:"Dans un pipeline, que fait le `StandardScaler` au moment de `predict` ?",o:["`transform` avec la moyenne et l'écart-type du train","`fit_transform` sur les nouvelles données","Rien","`fit` seulement"],e:"Au `predict`, on réutilise la moyenne et l'écart-type appris sur le train : `transform`, jamais `fit`."}],
 cm6:[
 {ek:"ginicurve",q:"Formule de l'indice de Gini d'un nœud ?",o:["1 − Σ pₖ²","Σ pₖ²","1 − max pₖ","−Σ pₖ"],e:"Probabilité de se tromper en tirant une classe au hasard selon les proportions : 1 − Σ pₖ²."},
 {q:"Quels seuils CART teste-t-il pour une variable ?",o:["Les milieux entre deux valeurs consécutives","Seulement la moyenne","Des valeurs au hasard","Seulement 0"],e:"Entre deux valeurs voisines, tous les seuils séparent les mêmes points → tester le milieu suffit."},
 {q:"Les arbres de scikit-learn (CART) sont…",o:["Binaires : deux réponses par question","Ternaires","À autant de branches que de valeurs","Sans feuilles"],e:"CART pose des questions oui / non → chaque nœud a exactement 2 enfants."}],
 tp3:[
-{q:"Que renvoie cross_val_score(modèle, X, y, cv = 5, scoring = 'roc_auc') ?",o:["5 scores AUC, un par pli","Un seul score","Les meilleurs paramètres","Une matrice de confusion"],e:"cv = 5 → 5 entraînements, chacun évalué sur un pli différent → 5 AUC."},
-{ek:"boost",q:"HistGradientBoostingClassifier est une méthode de…",o:["Boosting : arbres construits les uns après les autres","Forêt aléatoire","KNN","SVM"],e:"Boosting = arbres en série, chacun apprend les erreurs des précédents."}]};
+{q:"Que renvoie `cross_val_score(modèle, X, y, cv=5, scoring='roc_auc')` ?",o:["5 scores AUC, un par pli","Un seul score","Les meilleurs paramètres","Une matrice de confusion"],e:"`cv=5` → 5 entraînements, chacun évalué sur un pli différent → 5 AUC."},
+{ek:"boost",q:"`HistGradientBoostingClassifier` est une méthode de…",o:["Boosting : arbres construits les uns après les autres","Forêt aléatoire","KNN","SVM"],e:"Boosting = arbres en série, chacun apprend les erreurs des précédents."}]};
 LEVELS.forEach(l=>{if(EXTRA[l.id])l.qs=l.qs.concat(EXTRA[l.id]);});
 
 const WIKI=[
@@ -820,7 +826,7 @@ Arbitrage : assurer la flexibilité sans accroître excessivement la variance de
 {id:"cm1-fuite",h:"4. Fuite d'information (data leakage)",b:`Erreur méthodologique critique lors de la préparation des données.
 Définition : utilisation d'informations issues de l'ensemble de test lors de la phase d'apprentissage.
 Exemple : standardisation globale d'une variable, z = (x − μ)/σ, avant la division du jeu de données : le calcul de μ et σ intègre alors l'ensemble de test.
-Règle : toute transformation statistique doit être estimée exclusivement sur l'ensemble d'apprentissage. En pratique, on utilise un Pipeline.`},
+Règle : toute transformation statistique doit être estimée exclusivement sur l'ensemble d'apprentissage. En pratique, on utilise un \`Pipeline\`.`},
 {id:"cm1-kfold",h:"4. Validation croisée (K-Fold)",b:`Robustesse de l'évaluation en cas de volume restreint de données.
 !fig kfold
 Protocole :
@@ -991,7 +997,7 @@ Un hôpital dépiste une maladie rare : 10 malades sur 1 000 patients. Un modèl
 - FP (faux positifs) : réellement négatif, prédit positif : fausse alerte ;
 - FN (faux négatifs) : réellement positif, prédit négatif : oubli ;
 - VP (vrais positifs) : réellement positif, prédit positif.
-Dans scikit-learn, confusion_matrix(y_test, y_pred) renvoie [[VN, FP], [FN, VP]].
+Dans scikit-learn, \`confusion_matrix(y_test, y_pred)\` renvoie [[VN, FP], [FN, VP]].
 Exemple du TP1 (171 tumeurs, positive = maligne) : VN = 106, FP = 1, FN = 9, VP = 55. Une fausse alerte, 9 tumeurs malignes non détectées.`},
 {id:"cm4-metriques",h:"2. Précision, rappel et F1",b:`$ précision = VP / (VP + FP)
 Quand le modèle dit « positif », a-t-il raison ? Peu de fausses alertes : précision élevée.
@@ -1021,12 +1027,13 @@ On place les points (TFP, TVP) et on les relie. Seuil 1 : rien n'est positif, po
 - Interprétation : probabilité qu'un positif tiré au hasard reçoive un score plus élevé qu'un négatif tiré au hasard.
 - Avantage : ne dépend pas du seuil, permet de comparer des modèles avant de le fixer.
 - Limite : avec des classes très déséquilibrées, l'AUC peut rester élevée alors que la précision est mauvaise ; on regarde alors la courbe précision-rappel.`},
-{id:"cm4-desequilibre",h:"3. Classes déséquilibrées : bonnes pratiques",b:`- Découpage stratifié : train_test_split(…, stratify=y) garde les mêmes proportions dans train et test.
+{id:"cm4-desequilibre",h:"3. Classes déséquilibrées : bonnes pratiques",b:`- Découpage stratifié : \`train_test_split(…, stratify=y)\` garde les mêmes proportions dans train et test.
 - Choisir une métrique adaptée : rappel, précision, F1 ou AUC plutôt que l'accuracy.
-- Pondérer les classes : class_weight='balanced' donne plus de poids aux erreurs sur la classe rare.
+- Pondérer les classes : \`class_weight\`='balanced' donne plus de poids aux erreurs sur la classe rare.
 - Ajuster le seuil selon le coût des erreurs, sur le jeu de validation (jamais sur le test).
 En pratique avec scikit-learn :
-> from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score, roc_auc_score
+> from sklearn.metrics import (confusion_matrix, precision_score,
+>                              recall_score, f1_score, roc_auc_score)
 > proba = model.predict_proba(X_test)[:, 1]
 > y_pred = (proba >= 0.3).astype(int)
 > print(confusion_matrix(y_test, y_pred))
@@ -1058,11 +1065,12 @@ worst area vaut environ 1 000, mean texture environ 20 : sans standardisation, l
 > from sklearn.neighbors import KNeighborsClassifier
 > from sklearn.model_selection import GridSearchCV
 > pipe = make_pipeline(StandardScaler(), KNeighborsClassifier())
-> grid = GridSearchCV(pipe, {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7, 9, 11, 15, 21, 31]}, cv=5, scoring='roc_auc')
+> grille = {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7, 9, 11, 15, 21, 31]}
+> grid = GridSearchCV(pipe, grille, cv=5, scoring='roc_auc')
 > grid.fit(X_train, y_train)
 La standardisation est apprise sur le train uniquement, y compris dans chaque pli.`},
 {id:"cm4-dimension",h:"4. Fléau de la dimension, probabilités, bilan",b:`Quand le nombre de variables p augmente, les données deviennent très dispersées, les distances deviennent toutes à peu près égales, le « plus proche voisin » n'est plus vraiment proche et les variables inutiles ajoutent du bruit. Pistes : sélectionner les variables utiles ou réduire la dimension (ACP) avant le KNN.
-Probabilités : predict_proba renvoie la proportion de voisins de chaque classe. Avec k = 5 : 0, 0,2, 0,4, 0,6, 0,8 ou 1. On peut changer le seuil et tracer une courbe ROC ; avec un petit k, les probabilités sont grossières.
+Probabilités : \`predict_proba\` renvoie la proportion de voisins de chaque classe. Avec k = 5 : 0, 0,2, 0,4, 0,6, 0,8 ou 1. On peut changer le seuil et tracer une courbe ROC ; avec un petit k, les probabilités sont grossières.
 Avantages : très simple, aucune hypothèse sur la forme de la frontière, multi-classes sans modification.
 Limites : prédiction lente sur de gros jeux, sensible à l'échelle, peu efficace en grande dimension, pas de coefficients à interpréter.
 Lien avec K-Means : K-Means est non supervisé (k = nombre de groupes), KNN supervisé (k = nombre de voisins) ; l'outil commun est la distance.`},
@@ -1116,13 +1124,13 @@ Vaut 1 si x = x', tend vers 0 quand les points s'éloignent. Comme pour KNN, la 
 - γ grand : influence très locale, frontière très irrégulière (sur-apprentissage) ;
 - γ petit : influence large, frontière lisse.
 C'est le noyau par défaut dans scikit-learn.`},
-{id:"cm5-pratique",h:"5. En pratique",b:`- Standardiser les variables (comme pour KNN), dans un Pipeline.
+{id:"cm5-pratique",h:"5. En pratique",b:`- Standardiser les variables (comme pour KNN), dans un \`Pipeline\`.
 - Régler C et γ ensemble par validation croisée, sur une échelle logarithmique.
 > pipe = make_pipeline(StandardScaler(), SVC())
 > grille = {'svc__C': [0.1, 1, 10, 100], 'svc__gamma': [0.001, 0.01, 0.1, 1]}
 > recherche = GridSearchCV(pipe, grille, cv=5, scoring='roc_auc')
 > recherche.fit(X_train, y_train)
-Score et courbe ROC : le SVM ne donne pas de probabilité mais un score, decision_function(X). Ce score suffit pour changer le seuil et tracer une courbe ROC. SVC(probability=True) ajoute une estimation de probabilité, mais l'apprentissage est plus lent.
+Score et courbe ROC : le SVM ne donne pas de probabilité mais un \`score\`, \`decision_function(X)\`. Ce \`score\` suffit pour changer le seuil et tracer une courbe ROC. \`SVC(probability=True)\` ajoute une estimation de probabilité, mais l'apprentissage est plus lent.
 ## Comparaison des trois modèles
 - Frontière : logistique = droite ; KNN = quelconque ; SVM = droite, ou courbe avec un noyau.
 - Paramètres : C ; k ; C, γ et le noyau.
@@ -1136,12 +1144,12 @@ Un noyau valide s'écrit K(x, x') = ⟨φ(x), φ(x')⟩. Il hérite de la symét
 Théorème de Mercer : K est un noyau valide si et seulement si il est symétrique et que pour tout ensemble de points la matrice (K(xᵢ, xⱼ)) est semi-définie positive (valeurs propres ≥ 0).
 Linéaire, polynomial (r ≥ 0) et RBF sont valides. Contre-exemple : K(x, x') = ‖x − x'‖. Pour deux points à distance 1, la matrice vaut [[0, 1], [1, 0]], de valeurs propres 1 et −1 ; avec c = (1, −1), cᵀKc = −2 < 0. Ce n'est pas un noyau valide.`},
 {id:"cm5-sklearn",h:"Bonus : Pipeline et GridSearchCV",b:`Tous les objets scikit-learn suivent les mêmes conventions :
-- transformateurs (StandardScaler, PCA) : fit (apprend), transform (applique), fit_transform (les deux) ;
-- modèles (LogisticRegression, KNeighborsClassifier, SVC) : fit, predict, predict_proba ou decision_function, score.
+- transformateurs (\`StandardScaler\`, PCA) : \`fit\` (apprend), \`transform\` (applique), \`fit_transform\` (les deux) ;
+- modèles (\`LogisticRegression\`, \`KNeighborsClassifier\`, \`SVC\`) : \`fit\`, \`predict\`, \`predict_proba\` ou \`decision_function\`, \`score\`.
 fit apprend toujours sur les données qu'on lui donne : c'est là que se joue la fuite d'information.
-Avec make_pipeline(StandardScaler(), SVC()) : fit(X_train) fait fit_transform du scaler sur X_train puis fit du SVC ; predict(X_test) fait seulement transform (moyenne et écart-type du train) puis predict.
-Nommage : make_pipeline nomme chaque étape avec le nom de sa classe en minuscules ('standardscaler', 'svc'). Pour un paramètre : nom de l'étape + deux tirets bas + nom du paramètre : svc__C.
-GridSearchCV : pour chaque combinaison de la grille, découpe le train en 5 plis, entraîne 5 fois, moyenne les notes ; choisit la meilleure ; réentraîne sur tout le train. Ici 4 × 3 = 12 combinaisons → 12 × 5 + 1 = 61 entraînements. Résultats : best_params_, best_score_, best_estimator_, cv_results_. Le jeu de test ne sert jamais à choisir les paramètres.`}]},
+Avec \`make_pipeline(StandardScaler(), SVC())\` : \`fit(X_train)\` fait \`fit_transform\` du scaler sur \`X_train\` puis \`fit\` du \`SVC\` ; \`predict(X_test)\` fait seulement \`transform\` (moyenne et écart-type du train) puis \`predict\`.
+Nommage : \`make_pipeline\` nomme chaque étape avec le nom de sa classe en minuscules ('standardscaler', 'svc'). Pour un paramètre : nom de l'étape + deux tirets bas + nom du paramètre : \`svc__C\`.
+\`GridSearchCV\` : pour chaque combinaison de la grille, découpe le train en 5 plis, entraîne 5 fois, moyenne les notes ; choisit la meilleure ; réentraîne sur tout le train. Ici 4 × 3 = 12 combinaisons → 12 × 5 + 1 = 61 entraînements. Résultats : \`best_params_\`, \`best_score_\`, \`best_estimator_\`, \`cv_results_\`. Le jeu de test ne sert jamais à choisir les paramètres.`}]},
 
 {id:"cm6",code:"CM6",title:"Arbres de décision",sections:[
 {id:"cm6-principe",h:"1. Le principe",b:`Un arbre classe par une suite de questions. Chaque nœud pose une question sur une variable : « worst area ≥ 884,55 ? ». On descend à gauche si oui (True), à droite si non (False). Une feuille donne la classe prédite : la classe majoritaire de ses échantillons.
@@ -1171,7 +1179,7 @@ Arrêt : le nœud est pur, la profondeur maximale est atteinte, ou il reste trop
 - 4. Tumeur de 3,4 cm et texture 20 : 3,4 ≥ 3,25 → fils 1 B / 5 M → prédiction maligne.`},
 {id:"cm6-profondeur",h:"3. Profondeur et sur-apprentissage",b:`Sans limite, l'arbre continue jusqu'à ce que chaque feuille soit pure : accuracy d'entraînement de 1. La frontière devient une suite de petits rectangles autour de points isolés : sur-apprentissage.
 !fig depth
-Paramètres qui limitent l'arbre : max_depth (profondeur maximale), min_samples_leaf (nombre minimal d'échantillons par feuille). On les choisit par validation croisée, comme k pour KNN ou C pour le SVM.
+Paramètres qui limitent l'arbre : \`max_depth\` (profondeur maximale), \`min_samples_leaf\` (nombre minimal d'échantillons par feuille). On les choisit par validation croisée, comme k pour KNN ou C pour le SVM.
 Avantages : lisible (on peut expliquer chaque décision), pas de standardisation, gère des variables de natures différentes, rapide.
 Limites : sur-apprend facilement si profond, instable (un petit changement des données peut donner un arbre très différent), frontières en escalier parallèles aux axes.`},
 {id:"cm6-ensembles",h:"4. Forêts aléatoires et boosting",b:`## Forêt aléatoire (Random Forest)
@@ -1200,14 +1208,15 @@ Jeu de données : California Housing (20 640 logements, 8 variables : MedInc, Ho
 > from sklearn.model_selection import train_test_split
 > housing = fetch_california_housing(as_frame=True)
 > X_df, y_vec = housing.data, housing.target.values
-> X_train_raw, X_test_raw, y_train, y_test = train_test_split(X_df.values, y_vec, test_size=0.2, random_state=42)`},
-{id:"td1-p1",h:"Partie 1 : dimensions et matrice X",b:`- X_train_raw.shape = (16512, 8) et y_train.shape = (16512,) : n = 16 512 observations, p = 8 variables.
+> X_train_raw, X_test_raw, y_train, y_test = train_test_split(
+>     X_df.values, y_vec, test_size=0.2, random_state=42)`},
+{id:"td1-p1",h:"Partie 1 : dimensions et matrice X",b:`- \`X_train_raw.shape\` = (16512, 8) et \`y_train.shape\` = (16512,) : n = 16 512 observations, p = 8 variables.
 !fig matx
 - Pour intégrer β₀ dans y = Xβ + ε, on ajoute une colonne de 1 à gauche :
 > X_train = np.hstack([np.ones((X_train_raw.shape[0], 1)), X_train_raw])
 > X_test = np.hstack([np.ones((X_test_raw.shape[0], 1)), X_test_raw])`},
 {id:"td1-p2",h:"Partie 2 : MCO avec NumPy",b:`$ β̂ = (XᵀX)⁻¹Xᵀy
-Outils : A.T (transposée), @ ou np.dot (produit matriciel), np.linalg.inv (inversion).
+Outils : \`A.T\` (transposée), \`@\` ou \`np.dot\` (produit matriciel), \`np.linalg.inv\` (inversion).
 - XᵀX est de taille (p+1) × (p+1) = 9 × 9 : elle ne dépend pas de n, la somme sur les n observations est faite dans le produit.
 > beta_hat = np.linalg.inv(X_train.T @ X_train) @ X_train.T @ y_train
 > y_pred = X_test @ beta_hat
@@ -1217,7 +1226,7 @@ RMSE = racine de l'erreur quadratique moyenne ; MAE = erreur absolue moyenne.`},
 {id:"td1-p3",h:"Partie 3 : comparaison avec scikit-learn",b:`> from sklearn.linear_model import LinearRegression
 > model_sklearn = LinearRegression().fit(X_train_raw, y_train)
 > y_pred_sk = model_sklearn.predict(X_test_raw)
-LinearRegression gère l'intercept tout seul. On retrouve model_sklearn.intercept_ = β̂₀ et model_sklearn.coef_ = (β̂₁, …, β̂₈) : les mêmes valeurs que beta_hat.`},
+\`LinearRegression\` gère l'intercept tout seul. On retrouve \`model_sklearn.intercept_\` = β̂₀ et \`model_sklearn.coef_\` = (β̂₁, …, β̂₈) : les mêmes valeurs que \`beta_hat\`.`},
 {id:"td1-p4",h:"Partie 4 : le piège de la multicolinéarité",b:`- Le terme (j, k) de XᵀX vaut Σᵢ xᵢⱼ xᵢₖ : c'est le produit scalaire des colonnes j et k, lié à leur covariance.
 !fig corr
 - AveRooms (pièces) et AveBedrms (chambres) sont fortement redondantes.
@@ -1284,30 +1293,31 @@ Pour la régression linéaire on résout ∇J = 0 directement. Pour la logistiqu
 > rng = np.random.default_rng(0)
 > x_benin = rng.normal(2.5, 0.8, 30); x_malin = rng.normal(5.0, 0.8, 30)
 - Régression linéaire sur (x, y) : ŷ n'est pas bornée, on ne peut pas l'interpréter comme une probabilité.
-- Règle : maligne si ŷ ≥ 0,5. Seuil x* = (0,5 − intercept_) / coef_.
+- Règle : maligne si ŷ ≥ 0,5. Seuil x* = (0,5 − \`intercept_\`) / \`coef_\`.
 On ajoute 5 tumeurs malignes de très grande taille (15, 18, 20, 22, 25 cm) : la droite s'aplatit, x* augmente et l'accuracy baisse. Pour x = 25, ŷ dépasse largement 1 et l'erreur (y − ŷ)² est énorme : les moindres carrés pénalisent ce point pourtant bien classé, ce qui tire la droite.`},
-{id:"tp1-logistique",h:"Partie 1.3 : régression logistique",b:`On ajuste LogisticRegression sur (x, y) puis sur (x₂, y₂). Seuil : P(y = 1 | x) = 0,5 ⇔ β₀ + β₁x* = 0 ⇔ x* = −β₀/β₁.
+{id:"tp1-logistique",h:"Partie 1.3 : régression logistique",b:`On ajuste \`LogisticRegression\` sur (x, y) puis sur (x₂, y₂). Seuil : P(y = 1 | x) = 0,5 ⇔ β₀ + β₁x* = 0 ⇔ x* = −β₀/β₁.
 Les grosses tumeurs ne modifient presque pas le modèle : pour ces points p̂ ≈ 1, donc la perte −ln(p̂) ≈ 0. Un point bien classé et loin de la frontière ne coûte presque rien.`},
 {id:"tp1-cancer",h:"Partie 2 : Breast Cancer, une variable",b:`Breast Cancer Wisconsin : 569 tumeurs, 30 mesures sur des images de cellules.
 > data = load_breast_cancer(as_frame=True); df = data.frame.copy()
 > df['malin'] = (df['target'] == 0).astype(int)
 Dans le codage d'origine, target = 0 pour une tumeur maligne : on recode pour que la classe positive (1) soit celle qu'on veut détecter. 212 malignes, 357 bénignes.
 worst area : les tumeurs malignes ont des aires bien plus grandes, avec une longue traîne de très grandes valeurs (lien avec les grosses tumeurs de la partie 1.2).
-> x1_train, x1_test, y_train, y_test = train_test_split(X1, y, test_size=0.3, random_state=0, stratify=y)
+> x1_train, x1_test, y_train, y_test = train_test_split(
+>     X1, y, test_size=0.3, random_state=0, stratify=y)
 On compare accuracy et seuils des deux modèles ; une partie des prédictions linéaires sort de [0, 1].`},
 {id:"tp1-frontieres",h:"Partie 3 : deux variables, frontières et évaluation",b:`Variables mean texture et worst area. La régression linéaire seuillée β₀ + β₁x₁ + β₂x₂ = 0,5 donne aussi une frontière droite, placée différemment de celle de la logistique.
-Évaluation (positive = malin) : accuracy = (VP + VN)/total ; précision = VP/(VP + FP) ; rappel = VP/(VP + FN). confusion_matrix(y_test, y_pred) renvoie [[VN, FP], [FN, VP]].
+Évaluation (positive = malin) : accuracy = (VP + VN)/total ; précision = VP/(VP + FP) ; rappel = VP/(VP + FN). \`confusion_matrix(y_test, y_pred)\` renvoie [[VN, FP], [FN, VP]].
 Pour un outil de dépistage, le rappel est le plus important : ne pas manquer de tumeur maligne.`},
 {id:"tp1-seuil",h:"Partie 4 : probabilités et coefficients",b:`> proba = log.predict_proba(X_test)[:, 1]
 !fig thresh
 > for s in [0.5, 0.3, 0.2]: y_pred = (proba >= s).astype(int)
 Quand le seuil diminue, le rappel augmente et la précision diminue : on déclare plus de tumeurs malignes. Pour un dépistage, on choisit un seuil bas (0,3 ou 0,2). Changer le seuil d'une régression linéaire est moins satisfaisant : ŷ n'est pas une probabilité.
 Coefficients : e^βⱼ multiplie la cote P(malin)/(1 − P(malin)) quand xⱼ augmente de 1 ; pour +100, la cote est multipliée par e^(100βⱼ). On ne compare l'importance des variables qu'après standardisation.
-Remarque : LogisticRegression utilise déjà une pénalité L2 réglée par C = 1/λ.`},
+Remarque : \`LogisticRegression\` utilise déjà une pénalité L2 réglée par C = 1/λ.`},
 {id:"tp1-synthese",h:"Synthèse de la partie 1",b:`- Limites de la régression linéaire pour une cible binaire : sorties hors de [0, 1], sensibilité aux points éloignés.
 - La logistique est peu influencée par les points très éloignés et bien classés.
 - La linéaire seuillée donne une frontière proche de la logistique quand les données sont bien réparties, sans valeurs extrêmes.
-- Facultatif : RepeatedStratifiedKFold(n_splits=5, n_repeats=10) pour vérifier que l'écart tient hors d'un seul découpage.`},
+- Facultatif : RepeatedStratifiedKFold(\`n_splits\`=5, \`n_repeats\`=10) pour vérifier que l'écart tient hors d'un seul découpage.`},
 {id:"tp1-ridge",h:"Partie 2 : Ridge et Lasso sur California Housing",b:`> scaler = StandardScaler()
 > X_train_scaled = scaler.fit_transform(X_train)
 > X_test_scaled = scaler.transform(X_test)
@@ -1335,24 +1345,27 @@ Géométrie : dans le plan (AveRooms, AveBedrms), les courbes de niveau sont des
 - Sans standardisation, la frontière est presque horizontale : worst area (~1 000) décide presque seule, mean texture (~20) ne pèse rien dans la distance.
 > knn_sc = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15))
 - Avec standardisation, les deux variables comptent, la frontière change et l'accuracy progresse.
-- Le Pipeline applique la standardisation à l'intérieur du modèle : elle est apprise sur le train uniquement (pas de fuite d'information).
+- Le \`Pipeline\` applique la standardisation à l'intérieur du modèle : elle est apprise sur le train uniquement (pas de fuite d'information).
 Choix de k (avec standardisation) : k = 1 → train = 1, sur-apprentissage (variance) ; k = 15 → bon compromis ; k = 100 → sous-apprentissage (biais).`},
 {id:"tp2-svm",h:"Partie 2 : SVM sur make_moons",b:`> Xm, ym = make_moons(n_samples=300, noise=0.3, random_state=0)
 !fig moons
 !fig gamma
 Deux croissants, variables déjà à la même échelle.
-- SVC(kernel='linear') : frontière droite, inadaptée.
-- SVC(kernel='rbf') : frontière courbe qui suit les croissants, meilleure accuracy.
+- \`SVC(kernel='linear')\` : frontière droite, inadaptée.
+- \`SVC(kernel='rbf')\` : frontière courbe qui suit les croissants, meilleure accuracy.
 - modele.n_support_.sum() : nombre de vecteurs de support, une fraction des points d'entraînement.
 Effet de C (γ = 1) : C = 0,1, 1, 100. Quand C augmente, la marge se rétrécit et le nombre de vecteurs de support diminue.
 Effet de γ (C = 1) : γ = 0,1, 1, 100. γ = 100 conduit au sur-apprentissage : frontière en îlots autour des points, accuracy d'entraînement très haute et de test plus basse.`},
 {id:"tp2-comparaison",h:"Partie 3 : comparaison sur 30 variables",b:`> modeles = {'Logistique': (make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)), {'logisticregression__C': [0.01, 0.1, 1, 10, 100]}),
->   'KNN': (make_pipeline(StandardScaler(), KNeighborsClassifier()), {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7, 9, 11, 15, 21, 31]}),
->   'SVM': (make_pipeline(StandardScaler(), SVC()), {'svc__C': [0.1, 1, 10, 100], 'svc__gamma': [0.001, 0.01, 0.1, 1]})}
-> recherche = GridSearchCV(modele, grille, cv=5, scoring='roc_auc').fit(Xa_train, ya_train)
+>   'KNN': (make_pipeline(StandardScaler(), KNeighborsClassifier()),
+>           {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7, 9, 11, 15, 21, 31]}),
+>   'SVM': (make_pipeline(StandardScaler(), SVC()),
+>           {'svc__C': [0.1, 1, 10, 100], 'svc__gamma': [0.001, 0.01, 0.1, 1]})}
+> recherche = GridSearchCV(modele, grille, cv=5, scoring='roc_auc')
+> recherche.fit(Xa_train, ya_train)
 - On règle par validation croisée sur le train, pas sur le test : sinon le test ne mesure plus la généralisation.
 - SVM : 16 combinaisons × 5 plis = 80 entraînements, + 1 réentraînement = 81.
-- Pour l'AUC il faut un score : predict_proba(Xa_test)[:, 1] pour logistique et KNN, decision_function(Xa_test) pour le SVM.
+- Pour l'AUC il faut un \`score\` : \`predict_proba(Xa_test)\`[:, 1] pour logistique et KNN, \`decision_function(Xa_test)\` pour le SVM.
 - RocCurveDisplay.from_estimator trace les courbes ROC. Les trois modèles ont des performances très proches : un modèle plus complexe n'apporte pas grand-chose sur ces données.`},
 {id:"tp2-synthese",h:"Questions de synthèse",b:`- KNN et SVM ont besoin de variables standardisées car ils reposent sur des distances et produits scalaires.
 - Paramètre de régularisation : logistique → C (diminuer C) ; KNN → k (augmenter k) ; SVM → C et γ (les diminuer).
@@ -1364,21 +1377,22 @@ Effet de γ (C = 1) : γ = 0,1, 1, 100. γ = 100 conduit au sur-apprentissage : 
 - La racine pose une question sur worst area et contient value = [250, 148] (398 tumeurs). Gini = 1 − (250/398)² − (148/398)² ≈ 0,467.
 - Les deux feuilles de gauche prédisent toutes les deux « bénin » : la coupure a quand même été faite car elle diminue le Gini (une feuille est presque pure). Le critère est la pureté, pas le changement de classe.
 - Pour prédire (mean texture = 20, worst area = 1000), on suit le chemin, puis on vérifie avec arbre.predict([[20, 1000]]).
-- La frontière est faite de rectangles. Un StandardScaler devant l'arbre ne change pas l'accuracy : les seuils s'adaptent à l'échelle (contrairement à KNN au TP2).`},
-{id:"tp3-profondeur",h:"Partie 2 : profondeur et sur-apprentissage",b:`Sur les 30 variables, on fait varier max_depth dans [1, 2, 3, 4, 5, 6, 8, 10, None] et on relève accuracy train/test et nombre de feuilles (get_n_leaves).
+- La frontière est faite de rectangles. Un \`StandardScaler\` devant l'arbre ne change pas l'accuracy : les seuils s'adaptent à l'échelle (contrairement à KNN au TP2).`},
+{id:"tp3-profondeur",h:"Partie 2 : profondeur et sur-apprentissage",b:`Sur les 30 variables, on fait varier \`max_depth\` dans [1, 2, 3, 4, 5, 6, 8, 10, None] et on relève accuracy train/test et nombre de feuilles (\`get_n_leaves\`).
 !fig depth
 - À partir d'une certaine profondeur, l'accuracy d'entraînement atteint 1 et l'accuracy de test ne s'améliore plus, voire baisse.
 - Au-delà, rien ne change : toutes les feuilles sont pures, l'arbre ne peut plus couper.
 - On ne choisit pas la profondeur avec le test.
 > grille = {'max_depth': [2, 3, 4, 5, 6, None], 'min_samples_leaf': [1, 5, 10, 20]}
-> recherche = GridSearchCV(DecisionTreeClassifier(random_state=0), grille, cv=5, scoring='roc_auc')
-min_samples_leaf impose un nombre minimal d'échantillons par feuille : il empêche les feuilles construites pour un seul point. 24 combinaisons × 5 + 1 = 121 entraînements.
+> recherche = GridSearchCV(DecisionTreeClassifier(random_state=0), grille,
+>                          cv=5, scoring='roc_auc')
+\`min_samples_leaf\` impose un nombre minimal d'échantillons par feuille : il empêche les feuilles construites pour un seul point. 24 combinaisons × 5 + 1 = 121 entraînements.
 ## Instabilité
-Pour random_state = 0, 1, 2, 3 du découpage, la variable (data.feature_names[m.tree_.feature[0]]) et le seuil (m.tree_.threshold[0]) de la racine changent : l'interprétation d'un arbre seul est fragile.`},
+Pour \`random_state\` = 0, 1, 2, 3 du découpage, la variable (data.feature_names[m.tree_.feature[0]]) et le seuil (m.tree_.threshold[0]) de la racine changent : l'interprétation d'un arbre seul est fragile.`},
 {id:"tp3-ensembles",h:"Partie 3 : forêt aléatoire et boosting",b:`> foret = RandomForestClassifier(n_estimators=300, random_state=0).fit(Xa_train, ya_train)
 !fig forest
 > boosting = HistGradientBoostingClassifier(random_state=0).fit(Xa_train, ya_train)
-- On compare accuracy, rappel et AUC de meilleur_arbre, foret et boosting : les méthodes d'ensemble améliorent nettement l'arbre seul, surtout l'AUC.
+- On compare accuracy, rappel et AUC de \`meilleur_arbre\`, foret et boosting : les méthodes d'ensemble améliorent nettement l'arbre seul, surtout l'AUC.
 - foret.feature_importances_ : diagramme en barres des 10 variables les plus importantes ; on y retrouve en général la variable de la racine.
 - La forêt est moins instable : elle moyenne les votes de nombreux arbres entraînés sur des échantillons et variables tirés au hasard.`},
 {id:"tp3-bilan",h:"Partie 4 : comparaison de tous les modèles",b:`Modèles : régression logistique (C = 1), KNN (k = 9), SVM (C = 10, γ = 0,01), meilleur arbre, forêt aléatoire, boosting.
@@ -1388,7 +1402,7 @@ Pour random_state = 0, 1, 2, 3 du découpage, la variable (data.feature_names[m.
 - Pour un dépistage : on choisit selon les performances, l'interprétabilité et le besoin de probabilités (la logistique reste un excellent candidat).
 ## Synthèse
 - Standardisation : nécessaire pour KNN et SVM, conseillée pour la logistique ; inutile pour arbres, forêts et boosting (questions variable/seuil).
-- Sur-apprentissage : logistique → C ; KNN → k ; SVM → C et γ ; arbre → max_depth et min_samples_leaf.
+- Sur-apprentissage : logistique → C ; KNN → k ; SVM → C et γ ; arbre → \`max_depth\` et \`min_samples_leaf\`.
 - Forêt aléatoire : arbres indépendants en parallèle qui votent (réduit la variance). Boosting : arbres en série qui corrigent les erreurs (réduit le biais).`}]}
 ];
 const GLOSS=[
@@ -1475,14 +1489,14 @@ const G={
   const j=pick([0,1]),v=rd(xs.reduce((s,x,i)=>s+(0.5-ys[i])*(j?x:1),0)/3,3);
   return {q:"Régression logistique, β = (0 ; 0), donc ŷ = 0,5 partout. Avec ces 3 observations, quelle est la composante "+(j?"β₁ (pente)":"β₀ (constante)")+" du gradient (1/n)·Xᵀ(ŷ − y) (3 décimales) ?",n:v,t:0.003,
    e:"Composante = (1/3) Σ (ŷᵢ − yᵢ)"+(j?" × xᵢ":"")+", avec ŷᵢ − yᵢ = 0,5 − yᵢ\n= (1/3)["+xs.map((x,i)=>"("+f(0.5-ys[i])+")"+(j?" × "+x:"")).join(" + ")+"]\n= (1/3) × ("+f(rd(xs.reduce((s,x,i)=>s+(0.5-ys[i])*(j?x:1),0),3))+") ≈ "+f(v,3),fig:tab(["i","x","y"],xs.map((x,i)=>[i+1,x,ys[i]])),side:"right"};},
- seuil(){const a=rd(-(R()*1.5),1),c=pick([0.1,0.2,0.25,0.4,0.5]),v=rd((0.5-a)/c,2);return {q:"Régression linéaire sur une cible 0/1 : intercept_ = "+f(a)+", coef_ = "+f(c)+". Quel seuil x* donne ŷ = 0,5 (2 décimales) ?",n:v,t:0.01,e:"On résout "+f(a)+" + "+f(c)+" × x = 0,5\nx* = (0,5 − ("+f(a)+")) / "+f(c)+"\n= "+f(rd(0.5-a,2))+" / "+f(c)+" = "+f(v,2)};},
+ seuil(){const a=rd(-(R()*1.5),1),c=pick([0.1,0.2,0.25,0.4,0.5]),v=rd((0.5-a)/c,2);return {q:"Régression linéaire sur une cible 0/1 : `intercept_ = "+a+"`, `coef_ = "+c+"`. Quel seuil x* donne ŷ = 0,5 (2 décimales) ?",n:v,t:0.01,e:"On résout "+f(a)+" + "+f(c)+" × x = 0,5\nx* = (0,5 − ("+f(a)+")) / "+f(c)+"\n= "+f(rd(0.5-a,2))+" / "+f(c)+" = "+f(v,2)};},
  logthr(){const a=pick([-3,-2,-1.5,-1,1,1.5,2,3]),b=pick([0.5,1,1.5,2,2.5]),v=rd(-a/b,2);return {q:"Score logistique z = "+f(a)+" + "+f(b)+"x. Pour quelle valeur de x la probabilité vaut-elle exactement 0,5 (2 décimales) ?",n:v,t:0.01,e:"σ(z) = 0,5 ⇔ z = 0\n"+f(a)+" + "+f(b)+"x = 0\nx = "+f(-a)+" / "+f(b)+" = "+f(v,2)};},
  odds(){const p=pick([0.2,0.25,0.6,0.75,0.8,0.9]),v=rd(p/(1-p),2);return {q:"Si p = "+f(p)+", combien vaut la cote p / (1 − p) (2 décimales) ?",n:v,t:0.01,e:"cote = p / (1 − p)\n= "+f(p)+" / "+f(rd(1-p,2))+" ≈ "+f(v,2)};},
  oddsmul(){const b=pick([0.002,0.004,0.005,0.008,0.01,0.015,0.02]),d=pick([50,100,200]),v=rd(Math.exp(b*d),2);return {q:"Régression logistique : le coefficient de worst area vaut "+f(b)+". Par combien la cote est-elle multipliée quand worst area augmente de "+d+" (2 décimales) ?",n:v,t:0.01,e:"+1 sur la variable multiplie la cote par e^β ; +"+d+" la multiplie par e^("+d+" × β).\ne^("+d+" × "+f(b)+") = e^"+f(rd(b*d,3))+" ≈ "+f(v,2)};},
  kfold(){const k=ri(3,10);return {q:"Validation croisée à K = "+k+" plis : combien de fois entraîne-t-on le modèle ?",n:k,t:0,e:"Chaque pli sert une fois de validation → un entraînement par pli → "+k+"."};},
  grid(p){const a=ri(2,6),b=p.two?ri(2,5):1,cv=pick([3,4,5,10]),v=a*b*cv+1;
-  return {q:"GridSearchCV avec "+(p.two?a+" valeurs de C × "+b+" valeurs de γ":a+" valeurs d’un paramètre")+", cv = "+cv+". Combien d’entraînements au total, réentraînement final compris ?",n:v,t:0,e:"Chaque combinaison est testée sur chaque pli, puis on réentraîne la meilleure une fois.\n"+(p.two?a+" × "+b+" = ":"")+(a*b)+" combinaison"+(a*b>1?"s":"")+" × "+cv+" plis = "+a*b*cv+"\n"+a*b*cv+" + 1 = "+v};},
- ntrain(){const N=pick([1000,2000,5000,10000,20640]),ts=pick([0.2,0.25,0.3]),v=Math.round(N*(1-ts));return {q:"Un jeu de "+N+" observations, train_test_split(test_size = "+f(ts)+"). Combien d’observations dans le jeu d’entraînement ?",n:v,t:0,e:"test_size = "+f(ts)+" → le train garde "+f(Math.round((1-ts)*100))+" %\n"+N+" × "+f(rd(1-ts,2))+" = "+v};},
+  return {q:"`GridSearchCV` avec "+(p.two?a+" valeurs de `C` × "+b+" valeurs de `gamma`":a+" valeurs d’un paramètre")+", `cv="+cv+"`. Combien d’entraînements au total, réentraînement final compris ?",n:v,t:0,e:"Chaque combinaison est testée sur chaque pli, puis on réentraîne la meilleure une fois.\n"+(p.two?a+" × "+b+" = ":"")+(a*b)+" combinaison"+(a*b>1?"s":"")+" × "+cv+" plis = "+a*b*cv+"\n"+a*b*cv+" + 1 = "+v};},
+ ntrain(){const N=pick([1000,2000,5000,10000,20640]),ts=pick([0.2,0.25,0.3]),v=Math.round(N*(1-ts));return {q:"Un jeu de "+N+" observations, `train_test_split(X, y, test_size="+ts+")`. Combien d’observations dans le jeu d’entraînement ?",n:v,t:0,e:"`test_size="+ts+"` → le train garde "+f(Math.round((1-ts)*100))+" %\n"+N+" × "+f(rd(1-ts,2))+" = "+v};},
  design(){const n=4,rows=[...Array(n)].map(()=>[1,ri(30,120),ri(1,5)]);const fig='<div class="mx"><span class="mxl">X =</span>'+tab(["1","x₁ surface","x₂ pièces"],rows)+'</div>';
   return {q:"Régression linéaire ŷ = Xβ avec β = (β₀, β₁, β₂). Voici la matrice de design X : une ligne par logement, une colonne par variable, et une première colonne remplie de 1. À quoi sert cette colonne de 1 ?",o:["À intégrer l’ordonnée à l’origine β₀","À rendre XᵀX inversible","À standardiser les données","À ajouter du bruit"],e:"Ligne 1 de Xβ :\nŷ₁ = β₀ × 1 + β₁ × "+rows[0][1]+" + β₂ × "+rows[0][2]+"\nLe 1 fait apparaître β₀ seul : c’est l’ordonnée à l’origine.",fig,side:"right"};},
  xtxjk(){const rows=[...Array(4)].map(()=>[1,ri(1,9),ri(1,9)]);const fig='<div class="mx"><span class="mxl">X =</span>'+tab(["1","x₁","x₂"],rows)+'</div>';
@@ -1923,7 +1937,7 @@ function numOpts(q){
   let k=2;while(out.length<3){const s=fmtN(n+step*k++,dec);if(!seen.has(s)){seen.add(s);out.push(s);}}
   const list=shuffle(out).map(t=>({t,ok:false}));list.splice(nextPos(q.id,list.length+1),0,{t:right,ok:true});return list;
 }
-function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2&&R.cur&&R.cur.tf!==undefined?k+1:"ABCD"[k])+'</span><span>'+esc(o.t)+'</span></button>').join("")+'</div>';}
+function optsHTML(cls){return '<div class="opts'+cls+'">'+R.opts.map((o,k)=>'<button class="opt" data-k="'+k+'" style="animation-delay:'+(k*60)+'ms"><span class="kk">'+(R.opts.length===2&&R.cur&&R.cur.tf!==undefined?k+1:"ABCD"[k])+'</span><span>'+codeTxt(o.t)+'</span></button>').join("")+'</div>';}
 function ask(){
   if(!R.queue.length)return end(true);
   const q=instQ(R.queue[0]),REFOPT=/\b(de ces|parmi ces|ces deux|ci-dessous|ces (propositions|options|réponses|affirmations))\b/i,free=DIFF[R.diff].free&&!(q.o&&!q.qo&&REFOPT.test(q.q));R.cur=q;R.qtext=free&&q.o&&q.qo?q.qo:q.q;R.done=false;R.sel=-1;R.opts=null;R.phase="";let body,kind;
@@ -1943,7 +1957,7 @@ function ask(){
 function pick(k){if(R.done||R.phase)return;R.sel=k;document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",+b.dataset.k===k));$("#act").disabled=false;}
 function reveal(){
   const q=R.cur,f=$("#free");f.disabled=true;R.phase="judge";
-  $("#reveal").innerHTML='<div class="cmp"><div><small>Ta réponse</small><p>'+esc(f.value.trim())+'</p></div><div class="ans"><small>Réponse attendue</small><p>'+esc(q.o[0])+'</p></div></div><div class="exp">'+fmtE(q.e)+'</div><div class="judge"><button class="btn y" id="jY"><span>1 · J’avais juste</span></button><button class="btn p" id="jN"><span>2 · J’avais faux</span></button></div>';
+  $("#reveal").innerHTML='<div class="cmp"><div><small>Ta réponse</small><p>'+esc(f.value.trim())+'</p></div><div class="ans"><small>Réponse attendue</small><p>'+codeTxt(q.o[0])+'</p></div></div><div class="exp">'+fmtE(q.e)+'</div><div class="judge"><button class="btn y" id="jY"><span>1 · J’avais juste</span></button><button class="btn p" id="jN"><span>2 · J’avais faux</span></button></div>';
   $("#act").style.display="none";
   bindLinks($("#reveal"));$("#jY").onclick=()=>judge(true);$("#jN").onclick=()=>judge(false);$("#jY").focus();
 }
@@ -1977,7 +1991,7 @@ function apply(ok,right){
   S.box[q.id]=box;save();hud();badges();
   const back=R.mode!=="final"&&(R.lives>0||!R.max);
   const fb=$("#fb");fb.className="fb on"+(ok?"":" ko");
-  fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+esc(right))+'</h3>'+fmtE(q.e)+(q.ek&&typeof FIG!=="undefined"&&FIG[q.ek]?'<figure class="qfig efig">'+FIG[q.ek]()+'</figure>':'')+'<p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
+  fb.innerHTML='<h3>'+(ok?"Exact":"Réponse : "+codeTxt(right))+'</h3>'+fmtE(q.e)+(q.ek&&typeof FIG!=="undefined"&&FIG[q.ek]?'<figure class="qfig efig">'+FIG[q.ek]()+'</figure>':'')+'<p class="lv">'+(ok?"Maîtrise : "+box.b+"/3"+(up?(box.b>=3?" · maîtrisée ! Elle reste dans tes révisions pour ne pas l’oublier.":" · elle revient "+nextTxt()+" pour le cran suivant."):" · déjà comptée "+(T().per==="h"?"cette heure-ci":"aujourd’hui")+" : refais-la "+nextTxt()+" pour progresser."):"Maîtrise remise à 0/3."+(back?" Elle revient avant la fin.":""))+'</p>';
   bindLinks(fb);calcUse();$("#qtop").outerHTML=top();$("#quit").onclick=()=>{R=null;menu();};
   if(ok&&R.combo>=2)$("#cmb").classList.add("bump");
   const b=$("#act");b.disabled=false;const dead=R.max&&R.lives<=0;b.innerHTML="<span>"+(dead?"Résultat":"Suivant")+"</span>";b.onclick=dead?()=>end(false):ask;b.focus();
@@ -2007,7 +2021,7 @@ function end(win){
 function carnet(){
   const ls=S.miss.map(id=>QMAP[id]).filter(Boolean);
   $("#v-list").innerHTML='<div class="pnl"><span class="tag p">Carnet</span><h2>Tes pièges</h2><p class="lead">Chaque erreur arrive ici. Elle en sort quand tu la réussis en séance carnet, ou quand elle atteint 3/3 de maîtrise.</p>'+
-  (ls.length?'<div class="btns"><button class="btn y" id="go"><span>Travailler '+Math.min(12,ls.length)+' questions</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div><div class="list">'+ls.map(q=>'<div class="li"><small>'+esc(q.lvl.code+" · "+q.lvl.name)+'</small>'+esc(q.q)+'</div>').join("")+'</div>':'<div class="empty">Carnet vide. Rien ne te résiste… pour l’instant.</div><div class="btns" style="margin-top:18px"><button class="btn y" id="bk"><span>Sommaire</span></button></div>')+'</div>';
+  (ls.length?'<div class="btns"><button class="btn y" id="go"><span>Travailler '+Math.min(12,ls.length)+' questions</span></button><button class="btn g" id="bk"><span>Sommaire</span></button></div><div class="list">'+ls.map(q=>'<div class="li"><small>'+esc(q.lvl.code+" · "+q.lvl.name)+'</small>'+codeTxt(q.q)+'</div>').join("")+'</div>':'<div class="empty">Carnet vide. Rien ne te résiste… pour l’instant.</div><div class="btns" style="margin-top:18px"><button class="btn y" id="bk"><span>Sommaire</span></button></div>')+'</div>';
   $("#v-list #bk").onclick=menu;if($("#v-list #go"))$("#v-list #go").onclick=()=>run(null,"carnet");show("list");
 }
 function badgeView(){
@@ -2062,7 +2076,8 @@ const GL=GLOSS.slice().sort((a,b)=>b[0].length-a[0].length);
 const GLMAP={};GL.forEach(([t,id])=>{GLMAP[t.toLowerCase()]=id;});
 const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const GLRE=new RegExp("(?<![\\p{L}\\d_])("+GL.map(g=>reEsc(g[0])).join("|")+")(?![\\p{L}\\d_])","giu");
-function linkify(text,cur,used){
+function linkify(text,cur,used){if(String(text).includes("`"))return String(text).split("`").map((p,i)=>i%2?'<code class="kc">'+hl(p)+'</code>':linkify0(p,cur,used)).join("");return linkify0(text,cur,used);}
+function linkify0(text,cur,used){
   let out="",last=0;text=String(text);
   text.replace(GLRE,(m,t,off)=>{const id=GLMAP[t.toLowerCase()];if(!id||id===cur||used.has(id)||!SEC[id])return m;used.add(id);
     out+=esc(text.slice(last,off))+'<a href="#" class="wl" data-s="'+id+'" title="'+esc(SEC[id].page.code+" · "+SEC[id].h)+'">'+esc(m)+'</a>';last=off+m.length;return m;});
@@ -2070,7 +2085,7 @@ function linkify(text,cur,used){
 }
 function bindLinks(root){if(!root)return;root.querySelectorAll("a.wl").forEach(a=>a.onclick=e=>{e.preventDefault();wiki(a.dataset.s);});}
 const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-const SECTXT={};Object.values(SEC).forEach(x=>{SECTXT[x.id]=norm(x.h+" "+x.b.replace(/^!fig .*$/gm,""));});
+const SECTXT={};Object.values(SEC).forEach(x=>{SECTXT[x.id]=norm(x.h+" "+x.b.replace(/^!fig .*$/gm,"").replace(/`/g,""));});
 function secFor(q){
   const p=WIKI.find(w=>w.id===q.lvl.id);const txt=norm(q.q+" "+q.e+" "+(q.o?q.o[0]:""));
   const toks=[...new Set(txt.match(/[a-z0-9_]{4,}/g)||[])];const gl=[];(q.q+" "+q.e).replace(GLRE,(m,t)=>{gl.push(GLMAP[t.toLowerCase()]);return m;});
@@ -2080,7 +2095,7 @@ function secFor(q){
 }
 function renderBody(b,cur){
   const used=new Set();let h="",ul=false,pre=[];
-  const endPre=()=>{if(pre.length){h+='<pre class="code">'+pre.map(esc).join("\n")+"</pre>";pre=[];}};
+  const endPre=()=>{if(pre.length){h+='<pre class="code">'+pre.map(hl).join("\n")+"</pre>";pre=[];}};
   b.split("\n").forEach(line=>{
     if(line.startsWith("> ")){if(ul){h+="</ul>";ul=false;}pre.push(line.slice(2));return;}
     endPre();
@@ -2118,7 +2133,7 @@ function go(id){
 function search(qs){
   const q=norm(qs.trim()),A=$("#wkA");if(!q){A.dataset.mode="";WK.page=null;go(WK.hist[WK.hist.length-1]||WIKI[0].sections[0].id);return;}
   const hits=Object.values(SEC).filter(x=>SECTXT[x.id].includes(q));if(S.setup&&q.length>=3&&!st().search){st().search=1;save();badges();}A.dataset.mode="search";
-  A.innerHTML='<header class="wkh"><h3>'+hits.length+' résultat'+(hits.length>1?"s":"")+' pour « '+esc(qs.trim())+' »</h3></header>'+(hits.length?'<div class="list">'+hits.map(x=>{const t=x.b.replace(/\n/g," ");const i=norm(t).indexOf(q);const sn=i<0?t.slice(0,140):(i>50?"…":"")+t.slice(Math.max(0,i-50),i+110)+"…";return '<button class="li sw" data-s="'+x.id+'"><small>'+esc(x.page.code+" · "+x.h)+'</small>'+esc(sn)+'</button>';}).join("")+'</div>':'<div class="empty">Aucun passage ne contient ce mot.</div>');
+  A.innerHTML='<header class="wkh"><h3>'+hits.length+' résultat'+(hits.length>1?"s":"")+' pour « '+esc(qs.trim())+' »</h3></header>'+(hits.length?'<div class="list">'+hits.map(x=>{const t=x.b.replace(/\n/g," ").replace(/`/g,"").replace(/^!fig .*$/gm,"");const i=norm(t).indexOf(q);const sn=i<0?t.slice(0,140):(i>50?"…":"")+t.slice(Math.max(0,i-50),i+110)+"…";return '<button class="li sw" data-s="'+x.id+'"><small>'+esc(x.page.code+" · "+x.h)+'</small>'+esc(sn)+'</button>';}).join("")+'</div>':'<div class="empty">Aucun passage ne contient ce mot.</div>');
   A.scrollTop=0;A.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{$("#wkS").value="";A.dataset.mode="";WK.page=null;go(b.dataset.s);});
 }
 function closeWiki(){const wk=document.querySelector(".wk");if(wk)wk.remove();WK.page=null;if(WK.ret&&document.contains(WK.ret)&&WK.ret!==document.body)WK.ret.focus({preventScroll:true});else autofocus();}
@@ -2309,6 +2324,29 @@ document.addEventListener("keydown",e=>{
   if(!R||!R.cur||R.cur.n===undefined||!$("#v-quiz").classList.contains("on")||document.querySelector(".ov,.wk"))return;
   if((e.key==="k"&&(e.ctrlKey||e.metaKey))||e.key==="²"){e.preventDefault();calcShow(!document.querySelector("#calc:not(.out)"));}
 });
+
+/* ---------- CODE : coloration Python (questions, réponses, wiki) ---------- */
+const HL_KW=/^(import|from|as|def|return|for|in|if|elif|else|None|True|False|and|or|not|lambda|with|print|class|while)$/;
+function hl(src){
+  const re=/(#.*$)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|(\b\d+(?:\.\d+)?(?:e-?\d+)?\b)|([A-Za-z_À-ÿ][\wÀ-ÿ]*)|(\s+)|([\s\S])/g;
+  let out="",m,prev="";
+  while((m=re.exec(src))){
+    const t=m[0],rest=src.slice(re.lastIndex);
+    if(m[1])out+='<i class="hc">'+esc(t)+'</i>';
+    else if(m[2])out+='<i class="hs">'+esc(t)+'</i>';
+    else if(m[3])out+='<i class="hn">'+esc(t)+'</i>';
+    else if(m[4]){
+      const call=/^\s*\(/.test(rest),kw=/^\s*=(?!=)/.test(rest)&&/[(,]\s*$/.test(src.slice(0,m.index));
+      const cls=HL_KW.test(t)?"hk":prev==="."?(call?"hf":"ha"):kw?"hp":call?(/^[A-Z]/.test(t)?"hy":"hf"):/^[A-Z][a-z]+[A-Z]/.test(t)||/^(SVC|Ridge|Lasso)$/.test(t)?"hy":"";
+      out+=cls?'<i class="'+cls+'">'+esc(t)+'</i>':esc(t);
+    }
+    else if(m[5])out+=t;
+    else out+=/[@=+\-*/<>%]/.test(t)?'<i class="ho">'+esc(t)+'</i>':esc(t);
+    if(!m[5])prev=t;
+  }
+  return out;
+}
+const codeTxt=t=>String(t).split("`").map((p,i)=>i%2?'<code class="kc">'+hl(p)+'</code>':esc(p)).join("");
 
 }
 
